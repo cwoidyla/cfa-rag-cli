@@ -6,10 +6,12 @@ folder of text files (CFA study materials), using retrieval-augmented
 generation (RAG).
 
 Home directory: /Users/conrad/stanford
-Project folder: /Users/conrad/stanford/rag_cli
+Project folder: /Users/conrad/stanford/cfa-rag-cli
 
 Source documents: /Users/conrad/stanford/cfa/cfa_txt/
-  82 .txt files — CFA Level 1, 2, and 3 study volumes (2022-2025),
+  46 .txt files — CFA Level 1 (2025), Level 2 (2024), Level 3 (2024), and Prerequisite (2024)
+  official volumes plus Schweser Notes/Quicksheets/Secret Sauce (2023-2024), Wiley's CFA
+  Program Exam Review (LV1 2023), and Equity Asset Valuation (Pinto & Henry),
   already extracted from PDF, no conversion needed.
 
 Stack (mirrors the course notebooks):
@@ -26,7 +28,7 @@ STEP 1 — Set up the project environment
 1a. Create the project folder under the home directory:
 
     cd /Users/conrad/stanford
-    mkdir rag_cli && cd rag_cli
+    mkdir cfa-rag-cli && cd cfa-rag-cli
     python -m venv .venv
     source .venv/bin/activate
 
@@ -41,7 +43,7 @@ STEP 1 — Set up the project environment
 
 1c. Set your OpenAI API key — put it in a .env file at the project root:
 
-    /Users/conrad/stanford/rag_cli/.env
+    /Users/conrad/stanford/cfa-rag-cli/.env
     -----------------------------------------
     OPENAI_API_KEY=sk-...
 
@@ -57,16 +59,17 @@ STEP 2 — Copy the source documents into docs/
 The CFA text files live at /Users/conrad/stanford/cfa/cfa_txt/.
 Copy them into the project's docs/ folder:
 
-    cp -r /Users/conrad/stanford/cfa/cfa_txt /Users/cornell/stanford/rag_cli/docs
+    cp -r /Users/conrad/stanford/cfa/cfa_txt /Users/conrad/stanford/cfa-rag-cli/docs
 
 Final layout:
 
-    /Users/conrad/stanford/rag_cli/
+    /Users/conrad/stanford/cfa-rag-cli/
     ├── docs/
-    │   ├── CFA LV1 2022 - Glossary_djvu.txt
-    │   ├── CFA LV1 2022 - Volume 1 - Quantitative Methods_djvu.txt
-    │   ├── CFA LV1 2022 - Volume 2 - Economics, Financial Statement Analysis_djvu.txt
-    │   └── ... (82 .txt files total)
+    │   ├── CFA LV1 2025 - Volume 01 - Quantitative Methods.txt
+    │   ├── CFA LV2 2024 - Volume 1 - Quantitative Methods, Economics.txt
+    │   ├── CFA LV3 2024 - Volume 1 - Portfolio Management.txt
+    │   ├── Schweser Notes - CFA LV1 2024 - Book 1 - ...txt
+    │   └── ... (46 .txt files total)
     ├── storage/          ← created by the app to persist the FAISS index
     ├── main.py
     ├── requirements.txt
@@ -192,7 +195,7 @@ API calls, no re-indexing required.
         description="Useful for summarization questions about the CFA material",
     )
     vector_tool = QueryEngineTool.from_defaults(
-        query_engine=index.as_query_engine(similarity_top_k=5),
+        query_engine=index.as_query_engine(similarity_top_k=10),
         description="Useful for retrieving specific facts or formulas from the CFA material",
     )
 
@@ -256,7 +259,7 @@ Wire everything into a simple argparse CLI with three modes:
 
 Usage examples:
 
-    cd /Users/conrad/stanford/rag_cli
+    cd /Users/conrad/stanford/cfa-rag-cli
     source .venv/bin/activate
 
     # First run — build the index (do this once)
@@ -393,8 +396,8 @@ Add logs/ to .gitignore — it can grow large and contains session data.
 STEP 12 — Final project structure
 ================================================================
 
-    /Users/conrad/stanford/rag_cli/
-    ├── docs/               ← 82 CFA .txt files (copied from cfa/cfa_txt)
+    /Users/conrad/stanford/cfa-rag-cli/
+    ├── docs/               ← 46 .txt files (CFA official + Schweser + supplementary)
     ├── storage/            ← auto-created; holds the persisted FAISS index
     ├── logs/               ← auto-created; per-session .log files
     ├── main.py             ← CLI entry point (Steps 3-10 assembled here)
@@ -415,7 +418,7 @@ QUICK-START CHEAT SHEET
 ================================================================
 
     # 1. Navigate to project
-    cd /Users/conrad/stanford/rag_cli
+    cd /Users/conrad/stanford/cfa-rag-cli
     source .venv/bin/activate
 
     # 2. Copy CFA docs (one time)

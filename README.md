@@ -6,7 +6,7 @@ A command-line tool for asking natural-language questions against a corpus of CF
 
 1. **Chunking** — each document is split into 1,000-token chunks with a 50-token overlap so embeddings stay precise and retrieval returns the right passage rather than an entire volume.
 2. **Indexing** — chunks are embedded with OpenAI's `text-embedding-3-small` (1,536 dimensions) and stored in a FAISS flat L2 index on disk.
-3. **Retrieval** — at query time the top 5 most similar chunks are retrieved from the index.
+3. **Retrieval** — at query time the top 10 most similar chunks are retrieved from the index.
 4. **Generation** — the retrieved chunks are passed to `gpt-4o` as context to synthesize an answer.
 5. **Citations** — every response lists the source CFA volumes whose chunks contributed to the answer, with an optional flag to print the raw chunk text.
 
@@ -55,11 +55,11 @@ Place `.txt` files in the `docs/` folder. The tool reads all `.txt` files in tha
 cfa-rag-cli/
 └── docs/
     ├── CFA LV1 2025 - Volume 01 - Quantitative Methods.txt
-    ├── CFA LV2 2025 - Volume 01 - ...
+    ├── CFA LV2 2024 - Volume 01 - ...
     └── ...
 ```
 
-> The corpus this tool was built for is 82 CFA Level 1/2/3 study volumes (2022–2025), extracted from PDF to `.txt` in advance. No PDF conversion step is required.
+> The corpus this tool was built for is 46 `.txt` files — CFA Level 1 (2025), Level 2 (2024), Level 3 (2024), and Prerequisite (2024) official volumes, plus Schweser Notes/Quicksheets/Secret Sauce (2023–2024), Wiley's CFA Program Exam Review (LV1 2023), and Equity Asset Valuation (Pinto & Henry). All files were extracted from PDF in advance; no PDF conversion step is required.
 
 ### 5. Build the index
 

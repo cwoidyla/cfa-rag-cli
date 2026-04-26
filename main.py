@@ -1,5 +1,6 @@
 import argparse
 import hashlib
+import json
 import logging
 import os
 import re
@@ -66,6 +67,14 @@ def _normalize_ocr(text: str) -> str:
     return text
 
 
+def _file_sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(65536), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
 def build_and_save_index(docs_dir: str, storage_dir: str):
     import faiss
     from llama_index.core import Settings, SimpleDirectoryReader, VectorStoreIndex, StorageContext
@@ -75,14 +84,47 @@ def build_and_save_index(docs_dir: str, storage_dir: str):
     Settings.chunk_size = 1000
     Settings.chunk_overlap = 50
 
-    log.info("Loading documents from %s ...", docs_dir)
-    documents = SimpleDirectoryReader(
-        input_dir=docs_dir,
-        required_exts=[".txt"],
-        raise_on_error=True,
-    ).load_data()
-    log.info("Loaded %d document sections.", len(documents))
+    # Compute SHA-256 of every .txt file currently in docs_dir
+    all_txt = sorted(f for f in os.listdir(docs_dir) if f.endswith(".txt"))
+    current = {f: _file_sha256(os.path.join(docs_dir, f)) for f in all_txt}
 
+    manifest_path = os.path.join(storage_dir, "file_manifest.json")
+    index_exists = os.path.exists(os.path.join(storage_dir, "docstore.json"))
+    old_manifest: dict = {}
+    if index_exists and os.path.exists(manifest_path):
+        with open(manifest_path) as fh:
+            old_manifest = json.load(fh)
+
+    new_files     = [f for f in current   if f not in old_manifest]
+    changed_files = [f for f in current   if f in old_manifest and current[f] != old_manifest[f]]
+    removed_files = [f for f in old_manifest if f not in current]
+
+    if old_manifest and not new_files and not changed_files and not removed_files:
+        log.info("Index is already up to date — nothing to do.")
+        return load_index(storage_dir)
+
+    # Incremental only when the index exists, no files were changed or removed
+    incremental = bool(old_manifest) and index_exists and not changed_files and not removed_files
+
+    if incremental:
+        log.info("Incremental update: embedding %d new file(s): %s", len(new_files), new_files)
+        documents = SimpleDirectoryReader(
+            input_files=[os.path.join(docs_dir, f) for f in new_files],
+            raise_on_error=True,
+        ).load_data()
+    else:
+        if changed_files:
+            log.info("Changed files detected (%s) — performing full rebuild.", changed_files)
+        elif removed_files:
+            log.info("Removed files detected (%s) — performing full rebuild.", removed_files)
+        log.info("Loading documents from %s ...", docs_dir)
+        documents = SimpleDirectoryReader(
+            input_dir=docs_dir,
+            required_exts=[".txt"],
+            raise_on_error=True,
+        ).load_data()
+
+    log.info("Loaded %d document sections.", len(documents))
     documents = [doc.model_copy(update={"text": _normalize_ocr(doc.text)}) for doc in documents]
 
     parser = SentenceSplitter(chunk_size=Settings.chunk_size, chunk_overlap=Settings.chunk_overlap)
@@ -98,19 +140,27 @@ def build_and_save_index(docs_dir: str, storage_dir: str):
             unique_nodes.append(node)
     log.info("After dedup: %d unique nodes (removed %d).", len(unique_nodes), len(nodes) - len(unique_nodes))
 
-    faiss_index = faiss.IndexFlatL2(EMBED_DIM)
-    vector_store = FaissVectorStore(faiss_index=faiss_index)
-    storage_context = StorageContext.from_defaults(vector_store=vector_store)
-
-    log.info("Building vector index (this may take several minutes) ...")
-    index = VectorStoreIndex(
-        unique_nodes,
-        storage_context=storage_context,
-        show_progress=True,
-    )
+    if incremental:
+        index = load_index(storage_dir)
+        log.info("Inserting %d new nodes into existing index ...", len(unique_nodes))
+        index.insert_nodes(unique_nodes)
+    else:
+        faiss_index = faiss.IndexFlatL2(EMBED_DIM)
+        vector_store = FaissVectorStore(faiss_index=faiss_index)
+        storage_context = StorageContext.from_defaults(vector_store=vector_store)
+        log.info("Building vector index (this may take several minutes) ...")
+        index = VectorStoreIndex(
+            unique_nodes,
+            storage_context=storage_context,
+            show_progress=True,
+        )
 
     os.makedirs(storage_dir, exist_ok=True)
     index.storage_context.persist(persist_dir=storage_dir)
+
+    with open(manifest_path, "w") as fh:
+        json.dump(current, fh, indent=2, sort_keys=True)
+    log.info("Manifest updated: %d file(s) tracked.", len(current))
     log.info("Index saved to %s", storage_dir)
     return index
 
