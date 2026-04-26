@@ -264,7 +264,7 @@ def run_chat(index=None, storage_dir: str = STORAGE_DIR, show_sources: bool = Fa
 
 def main():
     parser = argparse.ArgumentParser(
-        description="CFA RAG Query CLI — ask questions across 82 CFA study volumes"
+        description="CFA RAG Query CLI — ask questions across 46 CFA study volumes"
     )
     parser.add_argument("--docs",    default=DOCS_DIR,    help="Folder of .txt files")
     parser.add_argument("--store",   default=STORAGE_DIR, help="FAISS index folder")

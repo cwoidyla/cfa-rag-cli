@@ -12,7 +12,7 @@ A command-line tool for asking natural-language questions against a corpus of CF
 
 **Query routing** — `--query` uses a `RouterQueryEngine` backed by `gpt-4o` that automatically selects between two engines per question:
 - **SummaryIndex** (`tree_summarize`) for broad questions: *"summarize key fixed income concepts"*, *"what are the main themes in portfolio management?"*
-- **VectorStoreIndex** (top-5 similarity) for specific facts: *"what is the Macaulay duration formula?"*, *"explain the difference between LIFO and FIFO"*
+- **VectorStoreIndex** (top-10 similarity) for specific facts: *"what is the Macaulay duration formula?"*, *"explain the difference between LIFO and FIFO"*
 
 The `SummaryIndex` is rebuilt in memory from the persisted `docstore.json` on each run — no re-embedding needed.
 
@@ -70,6 +70,8 @@ python main.py --index
 ```
 
 > This calls the OpenAI embeddings API and may take several minutes for large corpora.
+
+**Incremental updates:** `--index` is smart about re-runs. It tracks a SHA-256 hash of every file in `storage/file_manifest.json`. If you add new files and nothing else changed, only the new files are embedded and inserted — existing chunks are untouched. If any file is modified or removed, a full rebuild runs automatically.
 
 ## Usage
 
