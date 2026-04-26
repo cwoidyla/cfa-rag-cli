@@ -1,6 +1,8 @@
 import argparse
+import hashlib
 import logging
 import os
+import re
 import sys
 from datetime import datetime
 
@@ -58,9 +60,16 @@ def _setup_session_log(logs_dir: str):
     return log_file, log_path
 
 
+def _normalize_ocr(text: str) -> str:
+    text = re.sub(r'\bO (?=CFA\b)', '© ', text)           # O CFA → © CFA
+    text = re.sub(r'\b0((?:19|20)\d{2})\b', r'©\1', text) # 02023 → ©2023
+    return text
+
+
 def build_and_save_index(docs_dir: str, storage_dir: str):
     import faiss
     from llama_index.core import Settings, SimpleDirectoryReader, VectorStoreIndex, StorageContext
+    from llama_index.core.node_parser import SentenceSplitter
     from llama_index.vector_stores.faiss import FaissVectorStore
 
     Settings.chunk_size = 1000
@@ -74,13 +83,28 @@ def build_and_save_index(docs_dir: str, storage_dir: str):
     ).load_data()
     log.info("Loaded %d document sections.", len(documents))
 
+    documents = [doc.model_copy(update={"text": _normalize_ocr(doc.text)}) for doc in documents]
+
+    parser = SentenceSplitter(chunk_size=Settings.chunk_size, chunk_overlap=Settings.chunk_overlap)
+    nodes = parser.get_nodes_from_documents(documents, show_progress=True)
+    log.info("Parsed %d total nodes.", len(nodes))
+
+    seen: set = set()
+    unique_nodes = []
+    for node in nodes:
+        h = hashlib.sha256(node.text.strip().encode()).hexdigest()
+        if h not in seen:
+            seen.add(h)
+            unique_nodes.append(node)
+    log.info("After dedup: %d unique nodes (removed %d).", len(unique_nodes), len(nodes) - len(unique_nodes))
+
     faiss_index = faiss.IndexFlatL2(EMBED_DIM)
     vector_store = FaissVectorStore(faiss_index=faiss_index)
     storage_context = StorageContext.from_defaults(vector_store=vector_store)
 
     log.info("Building vector index (this may take several minutes) ...")
-    index = VectorStoreIndex.from_documents(
-        documents,
+    index = VectorStoreIndex(
+        unique_nodes,
         storage_context=storage_context,
         show_progress=True,
     )
@@ -130,7 +154,7 @@ def get_query_engine(index=None, storage_dir: str = STORAGE_DIR):
         ),
     )
     vector_tool = QueryEngineTool.from_defaults(
-        query_engine=index.as_query_engine(similarity_top_k=5),
+        query_engine=index.as_query_engine(similarity_top_k=10),
         description=(
             "Useful for retrieving specific facts, formulas, or definitions "
             "from the CFA material, e.g. 'what is the Macaulay duration formula?'"
