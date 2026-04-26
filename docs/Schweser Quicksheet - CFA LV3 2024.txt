@@ -1,0 +1,1795 @@
+CRITICAL CONCEPTS FOR THE 2024 CFA” Exam 
+
+
+CAPITAL MARKET EXPECTATIONS 
+
+
+Long-term economic growth rate: 
+pop growth + labor force part. + new cap. 
+spending + TFP 
+
+
+Taylor rule: 
+
+nee Sraa aed OADE uai 
+— GDP oa) + o U peni - AA 
+
+n = target nominal shore Sao interest rate 
+
+Fal = neutral real short-term interest rate 
+
+GDP pected = Expected GDP growth rate 
+
+GDP wng = long-term trend in the GDP growth 
+
+rate 
+ise expected inflation rate 
+Leen = target inflation rate 
+
+
+Risk premium approach to expected bond 
+return: 
+risk-free rate + term premium + credit premium 
++ liquidity premium 
+Grinold-Kroner model: 
+E(R) = D/P + (%AE — %AS) + %AP/E 
+E(R) = expected equity return 
+D/P = dividend yield 
+
+
+%AE = percentage change in earnings 
+%AS = percentage in shares 
+outstanding 
+%AP/E = expected repricing return 
+Singer-Terhaar model: 
+
+
+Risk premium assuming full integration: 
+RP, = PO (market Sharpe ratio) 
+Risk premium assuming full segmentation: 
+RP, = o (market Sharpe ratio) 
+Weighted average risk premium: 
+= (degree of integration of i) (ERP assuming 
+full integration) + (degree of segmentation of i) 
+(ERP assuming full segmentation) 
+Commercial real estate: 
+Cap rate = NOI / (property value) 
+E(R,) = cap rate + NOI growth rate 
+For a finite time period: E(R ) = cap rate + 
+NOI growth rate — %Acap r rate 
+
+
+ASSET ALLOCA' 
+
+
+es Allocation Approaches 
+* Asset-only: focuses on asset return and standard 
+deviation. 
+
+* Liability-relative: focuses on growth of the surplus 
+and standard deviation, 
+
+* Goals-based: uses subportfolios to meet specified 
+goals. 
+
+Asset classes: 
+
+* Assets within a class are similar and don't fit in 
+more than one class. 
+
+* Classes have low correlation to other classes, cover 
+all investable assets, and are liquid. 
+
+Calendar rebalancing is done at a set frequency. 
+
+Percentage rebalancing is when a band 
+
+is violated. Wider bands for: higher transaction 
+
+cost and correlations between classes, higher risk 
+
+tolerance, momentum markets, and less volatile asset 
+
+classes. 
+
+MVO use E(R), o, and correlations to solve 
+
+for the efficient frontier (EF) and asset 
+
+allocation. 
+
+
+Pitfalls of MVO analysis include: estimating the 
+inputs, concentrated allocations, and a single 
+period analysis. 
+
+Utility maximization: U = E(R,) - 0.005 x x Var, 
+
+
+Up = the investor's utility from investing 
+in a portfolio with asset allocation m 
+
+E(R„) = the expected return of the portfolio with 
+asset allocation m (expressed as a %) 
+
+` = the investor's risk aversion 
+coefficient (“lambda”) 
+
+Var „ = 0° „= the variance of the portfolio with asset 
+allocation m (expressed as a %) 
+
+
+* Reverse optimization solves for the E(R)s based 
+on market weights. 
+
+* Black-Litterman view adjusts these returns and 
+then resolves for an EF. 
+
+* Monte Carlo simulation models how an allocation 
+may perform over time. 
+
+
+DERIVATIVES AND CURRENCY 
+
+
+MANAGEMENT 
+
+
+Option Strategies 
+
+Know the inherent payoff patterns of the option 
+
+combinations, then: 
+
+* Calculate profit/loss at any ending price for the 
+underlying as sum of initial investment versus 
+ending value of the positions held. 
+
+* Max gain and loss: examine the payoff pattern 
+and, from that underlying’s price, sum the initial 
+investment versus ending value of the positions 
+held. 
+
+* Breakeven(s): examine the payoff pattern and, from 
+either max gain or loss, determine how much the 
+underlying must increase or decrease. 
+
+Synthetic long forward = long call + short put. 
+
+Both options are short the underlying. 
+
+
+* Covered Call Protective Put 
+
+* Bull Spread Collar: Payoff pattern is 
+identical to a bull spread 
+but includes owning the 
+underlying. 
+
+* Bear Spread Straddle 
+
+
+* Calendar spread—Options have different 
+expirations. 
+
+* Volatility smile—Further-from-ATM options have 
+higher implied volatilities resulting in a U-shaped 
+(smiling) curve when implied volatility is plotted 
+against strike price. 
+
+* Volatility skew—Implied volatility increases for 
+more OTM puts, and decreases for more OTM 
+calls. Explained by OTM puts being desirable 
+as insurance against market declines while the 
+demand for OTM calls is low. 
+
+* Foran expected increase in equity market volatility 
+buy an ATM call on volatility index (VIX) futures 
+and sell an OTM put on VIX futures. 
+
+
+Choosing Options Strategies Based on Direction 
+and Volatility of the Underlying Asset 
+
+
+Outi the Trend of Underlying. 
+
+
+Bearish Neutral Bullish 
+Expected Decrease Wriecalls WHE Write puts 
+inp T Write calls Calendar Buy calls and 
+Bate See and buy puts__ spread write puts 
+Tnerease Buy puts Buy straddle Buy calls 
+Interest rate swaps 
+Converting fixed-rate and floating-rate exposures: 
+Existing Tnterest Rate 
+sure Converting Swag pired Beneficial When: 
+Floating- 5 E i 
+abi Floating to fixed Payer swap EA Pa 
+Fixed-1 s + m F i 
+te ability Fixed to floating Receiver swap BES ell 
+Floating-1 5 F floating rate 
+oars Floating to fixed Receiver swap ceed rofl! 
+Fixed-rate n s Aloating rates 
+a Faedo floating  Payerswap Sot aise 
+The notional principal of the interest rate swap. 
+MD,— MD, 
+NP, — Dp, ) Mv, 
+where: 
+
+
+NP, = notional swap principal 
+
+MD, = target modified duration 
+
+MD, = current portfolio modified duration 
+MD, = modified duration of swap 
+
+MV, = market value of portfolio 
+
+
+Forward rate agreements are typically used to hedge 
+the uncertainty about a future short-term borrowing 
+or lending rate. 
+
+
+Hedging Interest Rate Risk Using Treasury 
+Futures 
+
+To hedge the interest rate risk ofa long bond portfolio 
+the fund manager will use Treasury bond futures. 
+
+A duration-based hedge ratio (BPV HR) is 
+calculated to determine the number of futures 
+contracts required for a hedge. 
+
+x CF 
+
+
+—BPV 
+BPVHR = + 
+Basis point value (BPV) is is the expected change in 
+value of a security or portfolio given a one basis 
+point (0.01%) change in yield. 
+BPVHR = number of short futures 
+
+
+BPV iain = MD psn X 0-01% x MV uit 
+MD = modified duration 
+
+BPV- = MD yp X 0.01% x MV 
+MV.) = CTD price / 100 x $100,000 
+
+
+To achieve a target duration, the formula can be 
+amended to: 
+
+
+BPV a —BPV, 
+t PEV ran 
+BPVHR = — py x CF 
+BPV. p1 = MD,,,., X 0.0001 x MV prito 
+
+
+Currency forwards and futures allow users to 
+exchange a specified amount of one currency for a 
+specified amount of another currency on a future 
+date. Forwards are customized while futures are 
+standardized contracts. 
+
+The hedge ratio for futures can be calculated as: 
+
+
+amount of currency to be exchanged 
+
+
+HR = 
+futures contract size 
+
+
+Equity swaps can be used to create a synthetic 
+exposure to physical stocks, allowing market 
+participants to increase or decrease their exposure to 
+equity returns. 
+
+continued on next page... 
+
+
+DERIVATIVES AND CURRENCY MANAGEMENT continued... 
+
+The three main types of swaps: 
+
+1. Pay fixed, receive equity return 
+
+2. Pay floating, receive equity return 
+
+3. Pay another equity return, receive equity return 
+
+Equity Futures and Forwards 
+
+Equity futures are exchange-traded, standardized, 
+
+require margin, have low transaction costs, and are 
+
+available on indexes and single stocks. They enable 
+
+market participants to: 
+
+* Implement tactical allocation decisions (alter the 
+
+exposure to equity of a portfolio). 
+
+* Selling futures (short position) reduces equity 
+exposure. 
+
++ Buying futures (long position) increases equity 
+exposure. 
+
+Achieve portfolio diversification. 
+
+Gain exposure to international markets. 
+
+Make directional bets on the direction of the 
+
+market. 
+
+Forwards provide the same advantages but lack 
+
+liquidity, are not subject to mark-to-market margin 
+
+adjustments, counterparty credit risk exists, major 
+
+advantage is they can be customized. 
+
+Achieving a target portfolio beta: 
+
+
+a B, = B, (as) 
+number of futures required = B SE 
+
+
+where: 
+By = target portfolio beta 
+
+
+Bp = current portfolio beta 
+
+8, = futures beta (beta of stock index) 
+
+MV, = market value of portfolio 
+
+F = futures contract value = futures price x 
+
+
+multiplier 
+Note that to fully hedge the portfolio from market 
+risk B, = 0. 
+
+
+yıx Futures 
+* Negative correlation between the VIX and stock 
+returns which becomes more pronounced during 
+equity market downturns. 
+
+* An equity holding can be protected from 
+extreme downturns (tail risk) by buying VIX 
+futures. If volatility increases the equity portfolio 
+will decline in value but VIX futures should 
+increase in value. 
+
++ VIX futures will increase in value when the 
+market's expectation of future volatility at 
+contract maturity increases. 
+
+
+Position Term structure Roll yield 
+Long futures position Contango Negative 
+Short futures position Contango Positive 
+Long futures position Backwardation Positive 
+Short futures position Backwardation Negative 
+
+
+VIX Options 
+
+* Call options gain in value if expectations of 
+volatility at maturity of the option increase. 
+
++ Put options gain in value if expectations of 
+volatility fall. 
+
+Variance swaps are based on variance (o?) rather 
+
+than volatility (standard deviation). 
+
+
+Implied variance K? 
+(fixed at initiation) 
+
+
+Realized variance o? 
+(unknown at initiation) 
+
+
+‘There is no initial exchange of notional principal, 
+no interim settlement periods, and a single 
+payment at the expiration of the swap based on the 
+difference between actual and implied variance over 
+the life of the swap. 
+
+Settlement amount, = 
+
+(variance notional) (realized variance — variance 
+
+strike) 
+
+
+Long (purchaser) describes the counterparty who 
+receives the realized variance (actual) and pays the 
+swap’s variance strike (implied volatility). 
+
+
+Realized F Buyer (long) of swap 
+volatility 7 sirike makes a profit 
+Realized 3 Buyer (long) of swap 
+volatility sl makes a loss 
+
+
+The notional amount for a variance swap can be 
+expressed as either variance notional (N,,,) or 
+vega notional (N\,,.,)- 
+
+
+7 F ____ vega notional 
+variance notional = strike price K)’ °° 
+profit or loss = Ng * (0° — K?) = 
+
+Nn x (5 
+ca 
+
+
+where: 
+
+o = realized volatility 
+
+K = strike volatility (implied volatility) 
+Both the actual (o) and the implied volatility (K) 
+on the swap are quoted in standard deviations, but 
+remember that this is a variance swap; therefore, we 
+must square the volatility. 
+The market convention is to quote the notional 
+
+
+veca) rather than 
+variance notional (N\,,). Recall that vega refers to 
+the change in option premium per a 1% change 
+in volatility, e, =a natural way to think 
+
+
+about the return for volatility. 
+
+
+Foreign Currency Equations 
+Roc = (1 + R,)(1 + R) — 1 = Ryc + Ry + 
+(Reo) (Rp) 
+Roc ™ Riet Rix 
+Rşc = return on the foreign asset and 
+R,x = return on the foreign currency 
+Ppd) = PR, + Ry) + 20 (R,) (Ry) 
+PRR) 
+If Rc is a risk-free asset: 
+a (Roo) = a(R, + R,) 
+
+aed Management Strategies 
+Passive hedging: eliminates currency risk relative 
+to the benchmark. 
+
+* Discretionary hedging allows the manager to 
+deviate modestly from passive hedging. The goal is 
+risk reduction. 
+
+* Active currency management allows a manager to 
+have greater deviations from passive hedging. The 
+goal is adding value. 
+
+* Currency overlay is the outsourcing of currency 
+management to another manager. 
+
+Factors That Shift the Strategic Decision Toward 
+
+a Benchmark Neutral or Tully Hedged Strategy 
+
+* A short time horizon for ponfolio objectives. 
+
+* High risk aversion. 
+
+* Little weight given to the opportunity costs of 
+
+missing positive currency returns. 
+
+High short-term income and liquidity needs. 
+
+Significant foreign currency bond exposure. 
+
+Low hedging costs. 
+
+Clients who doubt the benefits of discretionary 
+
+management. 
+
+Tactical Currency Management 
+
+* Economic fundamentals: in the long term, 
+relative currency values will converge to their fair 
+values. Increases in currency values are associated 
+with currencies: 
+
+* That are undervalued relative to their 
+fundamental value. 
+
+* That have the greatest rate of increase in 
+fundamental value. 
+
+* With higher real or nominal interest rates. 
+
++ With lower inflation relative to other countries. 
+
+* Of countries with decreasing risk premiums. 
+
+
+on a swap as vega notional (N, 
+
+
+o's 6 
+
+
+* Carry trade: borrow in a lower interest rate 
+currency and invest in a higher interest rate currency. 
+* Volatility trading: profit from predicting changes 
+in currency volatility, If volatility is expected to 
+increase, purchase an at-the-money call and put 
+(long straddle). Sell volatility by selling both 
+options (a short straddle). 
+
+
+Forward Premiums or Discounts and Currency 
+
+
+Hedging Costs 
+
+
+Ifthe hedge requires: Fy > Spar iy < iy TREA 
+The forward price The forward price 
+curve is upward curve is downward 
+sloping. sloping. 
+
+A long forward Negative roll yield, Positive roll yield, 
+
+position in currency B which increases which decreases 
+
+the hedge earns: hedging costand hedging cost and 
+discourages hedging, encourages hedging. 
+
+A short forward Positive roll yield, Negative roll yield, 
+
+position in currency B which decreases which increases 
+
+the hedge earns: hedging costand hedging cost and 
+encourages hedging. discourages. 
+
+
+The minimum-variance hedge ratio (MVHR): a 
+regression of past changes in value of the portfolio 
+to past changes in value of the foreign currency. 
+The hedge ratio is the beta (slope coefficient) of 
+that regression. 
+
+* Strong positive correlation between R,, and R,- 
+increases the volatility of R,,. resulting in a hedge 
+ratio > 1.0. 
+
+* Strong negative correlation between R,y and Ryc 
+decreases the volatility of Ryo resulting in a hedge 
+ratio < 1.0. 
+
+
+FIXED INCOME 
+
+
+Liability-based mandates: 
+
+* Cash flow matching directly funds liabilities with 
+coupon and par amounts. 
+
+* Duration matching requires: 
+
+* PVA = PVL; there are exceptions when asset 
+and liability discount rates differ. 
+
++ D, =D, or BPV, = BPV, 
+
+* Minimize portfolio convexity but make it 
+greater than that of the liabilities. 
+
+* Derivatives overlays: 
+
+* involving the use of futures or swaps contracts, 
+can be used to implement duration matching or 
+contingent immunization strategies. 
+
+Regularly rebalance the portfolio: 
+© BPV pura = BPV orp / CFerp 
+* BPV = MD x V x 0.0001 
+N;= (BPV, — current BPV) / BPV parures 
+
+* Nonparallel yield curve shifts can be 
+
+a problem, match key rate durations: 
+%A value = —MD, on 
+* Contingent immunization: active management 
+
+
+if the surplus is positive. 
+Effective duration = (PV_)= (PVs) 
+2(ACurve)(PVp) 
+
+
+(ev-)+ (Pv; )-2(Pv) 
+
+
+Effective convexity = = 
+(ACurve)? (P Vo) 
+
+
+where: 
+PV, = current value of the portfolio 
+PV_ = value of portfolio when benchmark curve 
+is shifted down 
+PV, = value of portfolio when benchmark curve 
+is shifted up 
+ACurve = change in benchmark curve 
+Return can be projected (or actual return 
+decomposed) as the sum of: 
+1. Coupon income: annual coupon amount / 
+current bond price 
+2. Rolldown return, assuming no change in yield 
+curve: (projected ending bond price (BP) - 
+beginning BP) / beginning BP 
+
+
+3. Price change due to investor yield change 
+predictions: (-MD x AY) + (%C x AY?) 
+
+4, Price change due to investor spread change 
+predictions: (-MD x AS) + (%4C x AS?) 
+
+5. Currency G/L: projected change in value of foreign 
+currencies weighted for exposure to the currency 
+
+Coupon income + rolldown return may be referred 
+
+to as rolling yield. 
+
+Leveraged return = r, + [(V,/ V,) x (r, — 1,)]- 
+
+where: 
+
+r= return on portfolio 
+
+r, = return on invested assets 
+
+1, = rate paid on borrowings 
+
+a = amount of leverage 
+
+V, = amount of equity invested 
+
+Active management for a stable upward sloping 
+
+yield curve: 
+
+* Buy and hold: extend duration to get higher yields. 
+
+* Roll down the yield curve: portfolio weighting 
+highest for securities at the long end of the 
+steepest yield curve segments, maximize gains on 
+securities from declines in yield as time passes. 
+
+* Repo carry trade: borrow at lower rates to 
+purchase securities with higher rates. 
+
+* Long futures position 
+
+e Receive-fixed swap 
+
+Active management for a changing yield curve: 
+
+* Increase (decrease) portfolio duration if rates are 
+expected to decrease (increase). 
+
+e Add call options on either a bond price or a bond 
+futures contract to increase duration. 
+
+* Add put options on either a bond price or bond 
+futures contract to decrease duration. 
+
+e A payer swaption (right to enter a pay-fixed swap 
+decreases duration. 
+
+e A receiver swaption (right to enter a receive-fixed 
+swap) increases duration. 
+
+
+1 
+B 
+
+
+KRD change in portfolio jalus 
+
+portfolio value x change in key rate 
+
+* Increase portfolio convexity (decreasing yield) 
+when large changes in rates are expected. 
+
+* Bullet portfolios have more yield, but barbells 
+have more convexity and also tend to outperform 
+in curve-flattening environments. 
+
+Curvature of the yield curve can be measured through 
+
+the butterfly spread: butterfly spread = —(short-term 
+
+yield) + (2 x medium-term yield) — long-term yield 
+
+* % A value = —-MDAy 
+
+* %Atrelative value = —SDAs where spread 
+duration (SD) measures a portfolio’s percentage 
+sensitivity to a 1% change in credit spreads (As). 
+
+
+spread = Yhigher yield — government 
+* credit spread ~ POD x LGD 
+
+
+__(pv_)-(PVv,) 
+« EffRateDuRN ~ 28M [rva] MRR) (PV 
+PV_)—(PV. 
+EffSpreadDurpay = 2ADM)(PV) 
+(Pv_)—(PV,,) 
+
+
+e effecti d duration = ———— A 
+effective spread duration 2(Aspread)(PVp) 
+
+
+e effective spread convexity = - (vo) 
+(Aspread)? (PVp) 
+
+* %Aprice = (—EffSpreadDur x Aspread) + 
+(2 x EffSpreadCon x Aspread”) 
+
+* Expected excess spread = spread — (EffSpreadDur 
+x Aspread) — (POD x LGD) 
+
++ Effective spread for a buy order = trade size x 
+(trade price — midquote) 
+
++ Effective spread for a sell order = trade size x 
+(midquote — trade price) where: midquote = (bid 
++ ask) / 2 
+
+e CDS price = 1 + [(fixed coupon — CDS spread) 
+x EffSpreadDur,,..] 
+
+
+(Pv_)+(PV,.)-2 
+
+
+EQUITY 
+
+
+Constructing and maintaining the index involves: 
+© The weighting method to construct the index: 
+(1) market-cap weighting, (2) price weighting, 
+(3) equal weighting, or (4) fundamental weighting. 
+* Considering the level of stock concentration. The 
+“effective number of stocks” can be determined as the 
+reciprocal of the Herfindahl-Hirschman index (HHI): 
+HHI= Y we 
+i=l 
+
+
+effective number of stocks = a 
+
+
+Common equity risk factors: growth, value, size, 
+yield, momentum, quality, and volatility. 
+Factor-based strategies: return oriented, risk 
+oriented, and diversification oriented. 
+
+Common approaches to passive equity investing 
+
+use: (1) pooled investments, such as open-end mutual 
+funds and ETFs, (2) derivatives-based strategies, and 
+(3) separately-managed index-based portfolios. 
+
+‘Three methods of constructing passively managed 
+index-based equity portfolios: (1) full replication, 
+
+(2) stratified sampling, often based on cell matching, 
+(3) technical and quantitative approach (optimization) 
+Fundamental managers use discretionary judgment 
+vs. quantitative managers use rules-based 
+(systematic) data-driven models. 
+
+Fundamental law of active management: 
+
+
+E(R 4) = ICVBRo pa TC 
+
+
+Active share measures the degree to which the number 
+and sizing of the positions in a manager's portfolio 
+differ to those ofa bagai 
+
+
+Active share = — > [Wp —W,i 
+
+
+Active risk (tracking error), is the standard 
+deviation of active returns (portfolio returns minus 
+benchmark returns). 
+The contribution of Asset i to portfolio variance 
+(CV) is given by the equation: 
+
+n 
+
+
+= È wwC; = wC, 
+
+
+P. 
+jet 
+
+where: 
+w, = Asset j’s weight in the portfolio 
+C = the covariance of returns between Asset 
+
+iand Asset j 
+C, = the covariance of returns between Asset 
+
+n 
+i and the portfolio (- Ew, sı) 
+j=1 
+
+
+The contribution of Factor / to portfolio variance is 
+given by the formula: 
+
+
+CV; = 2 8.8;C, = BC, 
+
+where: 
+
+8, = sensitivity of portfolio to Factor ż 
+(regression coefficient) 
+
+
+C; = the covariance of Factor é and Factor j 
+C, = the covariance of Factor / and the 
+
+
+paiia (= Žac) 
+
+
+Long extension portfolios guarantee investors 
+100% net exposure with a specified short exposure. 
+A typical 130/30 fund will have 130% long and 
+30% short positions. 
+
+Market-neutral portfolios aim to remove market 
+exposure through offsetting long and short 
+positions. Pairs trading is a common technique 
+
+in building market-neutral portfolios, with 
+
+
+quantitative pair trading referred to as statistical 
+arbitrage. 
+
+Benefits of long/short strategies include the ability 
+to better express negative views, the ability to gear 
+into high-conviction long positions, the removal 
+of market risk to diversify, and the ability to better 
+control risk factor exposures. 
+
+Drawbacks of long/short strategies include 
+potential large losses since share prices are not 
+bounded above, negative exposures to risk 
+premiums, potentially high leverage for market- 
+neutral funds, and the costs of borrowing securities 
+and collateral demands from prime brokers. Being 
+subject to a short squeeze on short positions is also 
+a risk. 
+
+
+ALTERNATIVE INVESTMENT 
+
+
+Hedge Funds Strategies: 
+1, Equity related with the primary source of risk 
+being equity risk. 
+
+a. Long/short equity—The fund manager takes 
+long positions in stocks that they think will 
+rise in value, and takes short positions in stocks 
+thar they believe will fall in value. 
+
+b. Dedicated short bias funds—These seek 
+overpriced securities to sell short. 
+
+c. Equity market neutral—These seek to attain a 
+near-zero overall exposure to the stock market. 
++ Take long positions in undervalued stocks 
+
+and short positions in overvalued stocks with 
+the betas of the positions summing to zero. 
+
+* Alpha occurs through mean reversion. 
+
+2. Event-driven relate to corporate actions such 
+
+as governance activities, mergers, acquisitions, 
+
+bankruptcies, and other major business events. 
+
+The main risk is event risk. 
+
+a. Merger arbitrage carns a return from the 
+uncertainty that exists in the market from when 
+an acquisition is announced until completed 
+(i.e. the fund manager purchases the stock of 
+the target company and shorts the stock of the 
+acquiring company, anticipating the deal will be 
+completed). 
+
+b. Distressed securities take positions in the securities 
+of firms that are in financial distress, including 
+firms that are in bankruptcy or near-bankruptcy. 
+
+3. Relative value strategies profit from the relative 
+valuation differences between securities. 
+
+a. Fixed-income arbitrage takes advantage 
+of temporary mispricing of fixed-income 
+instruments by going long undervalued 
+securities and short overvalued securities. 
+
+* Yield curve trades go long and short fixed- 
+income investments in order to profit from the 
+anticipated yield curve steepening or flattening. 
+
+* Carry trade the portfolio manager shorts a 
+low-yielding security and goes long a high- 
+yielding security. 
+
+b. Convertible bond arbitrage the manager purchases 
+the convertible bond which is often underpriced 
+and short sells the underlying equity. 
+
+4. Opportunistic strategies employ a top- 
+
+down approach making macro investments on a 
+
+global basis across regions, sectors, and asset classes. 
+
+a. Global macro profits from making correct 
+assessments and forecasts of various global 
+economic variables. 
+
+b. Managed futures strategies take long and short 
+positions in derivatives contracts. 
+
+5. Specialist strategies require specialized market 
+expertise or knowledge. 
+
+a. Volatility strategies trade volatility-related assets 
+globally. 
+
+
+b. Insurance/reinsurance strategies: 
+
+* Insurance strategy—An insured person sells 
+their insurance policy (through a broker) to 
+a hedge fund. 
+
++ Reinsurance strategies—Insurance companies 
+sell off some of their risk to reinsurance 
+companies who may then sell the risk to 
+hedge funds in exchange for capital. 
+
+6. Multimanager strategies use other hedge fund 
+strategies as building blocks, combining different 
+strategies together, rebalancing exposures over time. 
+
+Drawdown: 
+
+* Defined as the percentage peak-to-trough decline 
+for a portfolio. 
+
+e High-water mark refers to the maximum value the 
+portfolio has ever reached. 
+
+Estimating investor cash flows to and from a 
+
+private investment: 
+
+e Capital contribution in period t = percentage 
+to be called in period t x (committed capital — 
+capital previously called) 
+
+* Distributions in period t = percentage to be 
+distributed in period t x [NAV in period t— 1 x 
+(1 + growth rate)] 
+
++ NAV in period t= [NAV in period t — 1 x 
+(1 + growth rate)] + contributions in period t — 
+distributions in period t 
+
+
+PRIVATE WEALTH MANAGEMEN 
+
+
+OVERVIEW OF PRIVATE WEALTH 
+
+MANAGEMENT 
+
+iraa Biases Associated with Retirees: 
+
+* Increased loss aversion. Affects return assumptions 
+
+and asset allocation decisions in retirement. 
+
+* Consumption gaps. Consumption spending tends 
+to be /ower than what economic studies forecast, 
+can be attributed to /oss aversion and uncertainty 
+about future retirement spending. 
+
+* The ‘annuity puzzle”. Individuals tend to 
+avoid buying annuities, possible explanations 
+include: (a) clinging to hope of funding a 
+better retirement lifestyle, (b) a desire to keep 
+control of assets, and (c) the high cost of annuities. 
+
++ Mental accounting and lack of self-control. Retirees 
+prefer to meet their spending needs from investment 
+income rather than liquidating securities. 
+
+IPS for a Private Clients: 
+
+* Client Background obtained from relevant 
+personal, financial and tax information. Investment 
+Objectives may be planned, unplanned, ongoing, or 
+one-off. Multiple objectives should be prioritized 
+into primary and secondary objectives. 
+
+* Key Investment Parameters: 
+
++ Risk tolerance—willingness and ability, low risk 
+tolerance usually associated with high priority 
+goals and near-term goals. 
+
+Time horizon—described as a range (e.g. in excess 
+
+of 15 years for a long horizon and less than 10 
+
+years for a short horizon). If multiple objectives, a 
+
+different time horizon for each objective. 
+
+* Other investment parameters—include asset class 
+preferences, liquidity preferences (including a cash 
+reserve), unique investment preferences. 
+
++ Constraints—testricting investments for client's 
+portfolio. 
+
+* Asset Allocation—Siategic long-term target 
+asset allocation for each asset class and tactical 
+asset allocation as an active management strategy 
+specifying a range for each asset class. 
+
+* Portfolio Management and Implementation 
+guidelines for discretionary authority, portfolio 
+rebalancing, tactical asset allocation changes, and 
+acceptable investment vehicles. 
+
+* Wealth Manager Duties and Responsibilities 
+include; formulating/reviewing the client's IPS, 
+
+
+constructing the portfolio, monitoring and 
+rebalancing the portfolio, monitoring portfolio 
+costs and third-party providers, and reporting 
+portfolio performance. 
+
++ IPS Appendix includes modelled portfolio 
+performance and capital market expectations. 
+
+Portfolio Construction: 
+
+* Traditional Approach—views risk in an overall 
+portfolio context. 
+
+* Goals-based investing—separate portfolios are 
+created for each of the clients goals. Mean-variance 
+optimization used to maximize expected returns 
+for a given level of risk or to meet a specified 
+probability of success is carried out for each goal 
+portfolio rather than for the entire portfolio. 
+
+
+TOPICS IN PRIVATE WEALTH 
+
+MANAGEMENT 
+
+* Main categories of taxes: income tax, capital gains 
+tax, wealth/property tax, stamp duties, wealth 
+transfer tax. 
+
+* General equation for capital gains: net sales price 
+— tax (cost) basis = capital gain/loss. 
+
+e Three main types of investment accounts: taxable, 
+tax-deferred (TDA), and tax-exempt (TEA). 
+
+Common metrics used in examining tax 
+
+maag 
+
+1. After-tax holding period return R' = 
+
+[(value, — value,) + income — tax] / value, 
+Alternatively, R=R— (tax / value,). 
+
+2. After-tax post-liquidation return (R,,) involves 
+geen the implied tax: 
+
+Ry = [(1 + R'D(1 + R’)...(1 + R' )(1 — liqui- 
+dation tax/final value)}"" — 1. Liquidation tax = 
+(final value — tax basis) x tax rate on capital gains 
+
+3. After-tax excess return (x') is computed as the 
+after-tax return of the portfolio (R') minus the 
+after-tax return of the benchmark (B'): 
+
+x' = R' — B'. In this regard, the tax alpha would 
+be defined as after-tax excess return (x') minus the 
+pretax excess return (x): a, = x' — x 
+
+4, Tax-efficiency ratio (TER) is calculated as after-tax 
+return (R’) divided by pretax return (R): TER = R'/ R 
+
+‘Taxable accounts involve one or more tax rates on 
+
+income (e.g., interest, dividends) or return (e.g, realized 
+capital gains) to determine R’: FV, = (1 +R’) 
+
+Tax exempt accounts (TEAs), after-tax funds are 
+
+deposited so no tax is due on the returns earned or 
+
+on withdrawals: FV, = (1 + R)* 
+
+Tax deferred accounts (TDAs), pretax funds 
+
+are deposited and the investor may take a tax 
+
+deduction for the amount contributed thereby 
+reducing taxable income and taxes due. All tax is 
+deferred until withdrawal allowing tax-deferred 
+
+compounding: FV,, = (1 + R)*(1 — t) 
+
+Tax-efficient assets (c.g., equities that generate capital 
+
+gains are often subject to lower tax rates) should be 
+
+placed in taxable accounts. Tax-inefficient assets (c.g., 
+
+taxable bonds that generate taxable interest, which is 
+often subject to higher tax rates) should be placed in 
+
+
+tax-exempt or tax-deferred accounts. 
+
+
+Four common investment vehicles include: 
+
+e Partnership 
+
+* Mutual fund 
+
++ Exchange-traded fund (ETF) 
+
+* Separately managed account (SMA) 
+
+Tax loss harvesting involves the sale of securities 
+
+with embedded losses to offset gains, which will 
+
+lower the tax liability for the current year. 
+
+e Highest in, first out (HIFO) is generally optimal 
+
+* In case future tax rates are expected to be higher 
+than current tax rates, first in, first out (FIFO) 
+may be better 
+
+* In case future tax rates are expected to be lower 
+than current tax rates, last in, first out (LIFO) 
+may be better 
+
+
+Strategies for managing a concentrated position in 
+
+public equities: 
+
+* Staged diversification strategy over multiple years 
+to spread out tax liability 
+
+* Completion portfolio using other assets to 
+complement/complete the concentrated position 
+
+* Equity monetization by hedging a large part of 
+the risk in the position using derivatives and then 
+borrow using the hedged position as collateral 
+
+* Zero-cost collars are used to lower initial cost by 
+giving up some stock upside. The put premium 
+paid and call premium received are equal. 
+
+* Covered call writing is possibly a staged 
+diversification assuming the share price 
+appreciates sufficiently 
+
+* Exchange fund with a pooling of investments on 
+a tax-free basis 
+
+* Charitable remainder trust to benefit both 
+beneficiaries and a designated charity 
+
+Strategies for managing concentrated positions in 
+
+privately owned businesses: 
+
++ IPO 
+
+* Direct sale to another investor 
+
+* Sale of non-essential business assets 
+
+* Personal line of credit secured by company shares 
+(owner borrows from company or from a third- 
+party lender) 
+
+* Leveraged recapitalization (e.g., private equity 
+firm) 
+
+* Sale to employee stock ownership plan 
+
+Lifetime Gifts vs. Testamentary Bequests 
+
+Basic form of the relative value (RV) ratio: FV 
+
+after-tax to the receiver if gifted now / FV after-tax 
+
+to the receiver if bequeathed at death: 
+
+‘Two tax scenarios to consider: 
+
+* The gift now is tax free to both the receiver and 
+the donor 
+
+* The gift is taxable with tax paid by the receiver 
+
+Relevant tax factors to consider: 
+
+* r and ¢ are the pretax return earned and the 
+applicable tax rate on those earnings for assets 
+held by the gift receiver 
+
+* r and £ are the pretax return earned and the 
+applicable tax rate on those earnings for assets 
+held by the gift giver 
+
+* Tis the estate tax rate and would be paid from 
+the estate 
+
+* T is the gift tax rate and is assumed to be paid 
+by the receiver 
+DA {1+ „a = wr 
+FV ppe = 1 + rC = 1) = TD 
+
+* RV ofa tax-free gift, T, = 0 
+
+
+FV [I+ (It, yy" 
+A ee (12t 
+RV reece = Wa [ET 
++ RV ofa taxable gift, T, paid by receiver 
+Wae ACEI 
+
+
+Taxable Gift — ices o [aT 
+
+
+° RV. 
+
+
+RISK MANAGEMENT FOR INDIVIDUALS 
+
+* Total wealth is composed of both human capital 
+(HC) and financial capital (FC). HC is the 
+discounted present value of expected future labor 
+income. FC is the sum of all the other assets of an 
+individual. 
+
+* Net wealth is the sum of the individual's FC 
+and HC less any liabilities owed by the individual. 
+
++ The economic (holistic) balance sheet extends the 
+traditional balance sheet assets to include HC. 
+Liabilities can also be extended to include 
+consumption and bequest goals. 
+
+* Earnings risk: Use disability income insurance. 
+
+* Premature death risk: Use life insurance. 
+
+* Longevity risk of living too long: Use annuities. 
+
+
+continued on next page... 
+
+
+PRIVATE WEALTH MANAGEMENT continued... e Saen e Lag E Liguidiy Driven by depose Varies byproduct, 
+
+* Property risk: Loss in value of physical property ay ee pide cro tom toma S porene rity toraise needs SE 
+(FC). Use property insurance (homeowner's and bape ries liquidity inadvere than ie, Liquidiy, 
+automobile). yestment aan Gunes 
+
+5 Regulator y of o 
+
+* Liability risk: If legally responsible for damages. — poras - liquidity re ratios policyholders surrendering 
+Use liability insurance. ety Highest Carell Lowest eae Nodes and net stable funding in search of high yields 
+
+* Health risk: Direct loss of FC to pay illness or f ai j anne ae 3 5 
+e ka CU. gme External Highly regulated due to importance to real 
+injury related expenses and may reduce HC. Use ah constraints economy and systemic risk, particularly SIFIs. 
+health and medical insurance. es Main goal of regulators is to ensure the institution 
+
+Asset allocation based on investor's total economic during Baldi sy iidear ike Based capita staat loss: 
+
+
+“Three different types of accounting systems apply: 
+
+
+wealth, FC and HC: emi 1. Standard financial reporting (GAAP or IFRS) 
+* Individual employed in a high risk profession sage 2. Statutory accounting for regulators (more 
+a E z r : - conservative than financial reporting) 
+would choose lower risk FC. External _Exablished by national legislation. Best practice set by Bae cree Leaning S lS 
+* IfHC is positively correlated with the stock one ISWF's Santiago Principles. Banks and insurers are fully taxable. 
+
+
+straints Generally tax exempt. 
+
+
+market then best to select asset classes other than Investment Manage liquidity and risk mismatches between 
+
+
+: è Tnvest- Capital Real Maintain G Eai aat meidan : 
+equity for risky asset used, Sooo See, | See 
+* Avoid FC tied directly to employer. jectives tion higher perpetual than to meet of the institution's overall profit maximization 
+k ya k thanreal spending yieldon furre Sbieh, 
+Risk Management Decision Matrix GDP central unfunded : > 
+— aan bank? govern- The change in the market value of equity for banks 
+Characteristic of the Loss Occurs Regularly Infrequent i anan miat AST 
+Very severe Risk avoidance Risk transfer ment pension WAE = %AA(M) — %AL(M — 1) 
+Not severe Risk reduction Risk retention Siei where: 
+Stakeholders and key elements of the IPS for %AE = percentage change in the value of equity 
+INSTITUTIONAL INVESTO university endowments and private foundations: %AA percentage change in the value of assets 
+University Endowments Private Foundations %AL = percentage change in the value of 
+Stakeholders and key elements of the IPS for Stakeholders Current and future Founding family, donors, liabilities 
+defined benefit (DB) pension plans vs. defined Seagate | {een tee M = leverage multiplier, A / E 
+contribution (DC) pension plans: TENETS governments iag The duration of the equity of a bank or insurer: 
+DB Pla DC Pla Liabilities Set by the furure USS. tax rules require = _ = Ai 
+F = =i e Rea DEL OIA EIME D 
+Di e Rapes pas emnon pan eanhenis. of 5% of assets plus aces y 
+beneficiaries, beneficiaries, Spending elley hoali. KVEN E EDES : 7 . ee 
+investment staff, investment staff, consider (1) ongoing Must also spend D, = modified duration of the institution's 
+Haves sk captate PAR donations, (2) reliance donations in the same equity capital 
+shareholders ey tT a Cie rni D, = modified duration of the institution's 
+spending, (3) ability to A 
+Present value of future No liability to plan issue debt. Spending assets 
+benefits promised sponsor once required may use a spending rule D, = modified duration of the institution’s 
+to plan participants. contribution to plan has which takes a weighted x liabiliti 
+Higher when: been met average of last period's AGO ERT 
++ Employees work longer PSE adjusted for M = leverage multiplier, A / E 
++ Salaries are higher inflation and a fixed Ai í fie Rhee 
+* Participants live longer spending rate applied to m estimated change in yield of liabilities, i, 
+* Lower enki: average AUM. Y relative to a unit change in yield of assets, y 
+turnover leads to ; 
+higher vesting Pe ere ae pically perpetual, Dut The expected volatility (i.e., standard deviation) of 
++ Discount rate is low foundations the percentage change in the market value of equity 
+SEs LAE DIS poe On Di DUPRE AEE Liquidity The spending rare net of Higher than capital for a bank or insurer: 
+time horizon active lives is higher of participant: longer if Man, sete Chay gen A a teal i 5 
+younger 296—4% of assets. requinedina pent 596 0%, = Mo, + (M ~ 1) — 2(M)(M — 1) 0,5, Py, 
+Liquidity Higher with: Higher with: of assets, Reliance 
+needs œ More retired lives * Older workforce on spending by where: 
+* Older workforce * Flexibility of foundation is usually p = standard deviation of percentage 
+* Higher funded participants to switch higher than the change in the market value of equity 
+status (may reduce plans reliance of a university ten 
+contributions) on endowment 9, = standard deviation of percentage 
+* Flexibility of spending. change in the value of assets 
+ieee to switch External ‘Typically tax PENER Regulation varies by g = standard deviation of percentage 
+= constraints jurisdiction but generally requires a total return i iabiliti 
+External * Regulations vary by © Regulations vary by approach and prudence in investing (UPMIFA in change sn the value oF liabilities 
+constans country: IORP TI country: TORP Il U.S., The Trustee Act in the U.K.). M leverage multiplier, A / E 
+Hie Propa ERISA a Tie ERSA Investment Generate a total real Generate a real Re correlation of percentage value changes 
+in U.S. in US. A PS 5 veins 
+£ N r oan TINT E eter E 
+eenei Pone eRe measure by the HEPI price inflation of 
+ee SEP OR s of about 5% on a the spending rate 
+
+
+Aecouitiegedes ASC option to ditenpaged 3-5 year rolling basis, (minimum 5%) plus 
+
+
+715 requires funded articipants ak Sap 
+sausiedhom’ + Pn tere oe TRADING, PERFORMANCE 
+
+
+10%—15% with reasonable annual 
+
+
+(US GAAP putti volali in the range of EVALUATION, AND MANAGER 
+—15% 
+GASB 
+Investment Achieve a long-term  Prudently grow assets to Stakeholders and key elements of the IPS for banks SELECTION 
+objectives target return overa meet spending needs in Bet S 7 7 
+See mes AERE Implementation shortfall (IS) at the highest level 
+appropriate risk to meet Banks Insurers the absolute value is: 
+contractual liabilities. Stakeholders External: shareholder, External: shareholders, IS= paper return — actual return 
+depositors, borrowers, policyholders, derivatives F : 
+Stakeholders and key elements of the IPS for the Sy ee QB sonia iil alesse: 
+five types of sovereign wealth funds (SWF): ratings agencies, regulators, credit ratings S: Beecubton cost occurs due to executing shares ava 
+Budget z paon end eae ra less favorable price than the original decision price. 
+Sabiliza: Develop- ae Internal: employees, management, and board Execution cost can be further broken down into: 
+tion ment Savings Reserve _ Reserve pea espe) AG eee 
+Sake- Country's citizens, the government, external and inter- — ee = Delay cost occurs due to adverse price movements 
+holders nal investment management aiea Seny sr E oto in the time between the portfolio manager 
+Liabilities Uncertain: Linked to Spending Yield Future is roa i aay submits the order to the trader and the time the 
+linked ie socio- on future promised A P&C insurers: shorter trader releases the order to the market. For a buy 
+yi =e ee T ae Ciam contract order: delay cost = shares executed x (arrival 
+economic ments govern- price — decision price) 
+cyde eek Investment While perpetual organizations, investments are * Decision price = price when manager decides 
+
+
+time horizon _run on a short/medium term LDI basis. to buy (or sell). 
+
+
++ Arrival price = price when the order is placed 
+by trader. 
+* Trading cost: due to the market impact of 
+executing the trade. 
+
+Trading cost = shares executed x (average 
+
+purchase price — arrival price) 
+© Opportunity cost is the cost of not trading any unfilled 
+
+part of the order. The paper portfolio assumes that 
+all shares are executed immediately at the original 
+decision price. The actual trade may have only filled 
+part of the order and the lost profit on the unfilled 
+portion is the opportunity cost. For a buy order: 
+
+Opportunity cost = portion of order not filled x 
+
+(closing price — decision price) 
+
+* Fixed fees are any explicit commissions or fees 
+incurred in executing the trade. 
+
+Fixed fees = È executed x commission per share 
+Total IS value ($) = delay cost + trading cost + 
+opportunity cost + fixed fees 
+All of the components of and total IS can be expressed 
+in terms of basis points (bps) of the original cost of the 
+paper portfolio. A basis point is 1/100th of one percent. 
+A decimal number is multiplied by 10,000 to convert 
+it to basis points. 
+
+Trade costs represent costs relative to the benchmark, 
+a positive value represents underperformance: 
+
+Absolute cost ($) = side x (execution price — 
+
+benchmark price) x shares executed 
+Trade cost (bps) = 
+
+
+(execution price — benchmark price) 
+
+
+side x x 10,000 
+
+
+benchmark price 
+
+where: 
+
+side = +1 fora buy order, —1 for a sell order 
+Market-adjusted cost is used to remove the impact 
+of market movements on trade cost which ensures 
+a trader is not penalized or rewarded for general 
+market movements over the trade horizon. 
+index cost (bps) = 
+(index VWAP — index arrival price) 
+
+
+index arrival price 
+
+
+side x x 10,000 
+
+
+Market-adjusted cost (bps) = arrival cost (bps) — 8 
+x index cost (bps) 
+where: 
+arrival cost is the arrival cost of the trade based on 
+an arrival price benchmark 
+B = beta of the security vs. the index used to 
+calculate index cost 
+Added value is a different method of trade cost 
+analysis comparing the arrival cost of the trade with 
+the estimated pre-trade cost. 
+Added value (bps) = arrival cost (bps) — 
+estimated pre-trade cost (bps) 
+A negative cost is a benefit—the trader has added 
+value through their trading decisions. 
+
+
+Micro Attribution vs. Macro Attribution 
+
+* Micro attribution analyzes the portfolio at the 
+portfolio manager's level. 
+
+e Macro attribution analyzes investment decisions at 
+the fund sponsor's level. 
+
+Returns-Based, Holdings-Based, and 
+
+Transactions-Based Attribution 
+
+o Returns-based attribution uses regressions to analyze 
+the portfolio returns over time and isolates the 
+asset class components through indices that would 
+have generated these returns. 
+
+* Holdings-based attribution uses beginning-of-period 
+portfolio assets. 
+
+* Transactions-based attribution updates the 
+beginning-of- period holdings-based attribution for 
+any subsequent trades. 
+
+Brinson-Fachler and Brinson, Hood, 
+
+Beebower (BHB) models quantify the portfolio 
+
+returns into three attribution effects: allocation 
+
+effect, security selection effect, and the 
+
+interaction effect. 
+
+
+© Allocation effect refers to the portfolio 
+manager's decision to overweight or underweight 
+specific sector weightings versus the benchmark. Using 
+the Brinson-Fachler model, the contribution to the th 
+sector is equal to the portfolio’s sector weight minus 
+the benchmarks sector weight, times the benchmark 
+sector return minus the overall benchmark return: 
+
+—W)(B, — B). For the BHB model, the 
+
+contribution to the ith sector is equal to the portfolio's 
+sector weight minus the benchmark’s sector weight, 
+times the benchmark sector return: A, = (w, — W,)B, 
+
+* Security selection is the portfolio manager's 
+value added by selecting individual securities 
+(stock picking) within the sector and weighting the 
+portfolio differently compared to the benchmark’s 
+weightings. The contribution to selection in the 
+ith sector is equal to the benchmark sector weight 
+times the portfolio’s sector return minus the 
+benchmarks sector return: S, = W (R, — B) 
+
+* Interaction effect is a residual amount (e.g., 
+plug) that ensures the arithmetic return minus 
+the relative benchmark is fully accounted for in 
+attribution analysis. The contribution to the ith 
+sector is equal to the portfolio sector weight minus 
+the benchmark sector weight, times the portfolio 
+sector return minus the benchmark sector return: 
+I, = (w, — W)(R, — B) 
+
+Carhart model is a fundamental factor model 
+
+calculating the excess return from active 
+
+management decisions by determining the impact 
+
+on the portfolio due to the following factors: 
+
+(1) market index (RMRF), (2) market-capitalization 
+
+(SMB), (3) book-value-to-price (HML), and (4) 
+
+momentum (WML): 
+
+R -R,=a, +b, iRMRF + b, 2SMB +b, j5HML 
+
++ "by WML + E, 
+
+Benchmadk quality ofa portfolio return can be 
+broken up into three components: market, style, 
+and active management. 
+
+P=M+S+A 
+
+where: 
+
+P = investment manager's portfolio return 
+
+M = return on the market index 
+
+S =B - M = excess return to style; difference 
+between the manager's style index 
+(benchmark) return and the market return 
+(S can be positive or negative) 
+
+A =P -B = active return; difference between 
+the manager's overall portfolio return and 
+the style benchmark return 
+
+Performance Appraisal 
+Sharpe ratio 
+
+
+R,- F 
+
+
+By 
+Information ratio is used to measure a portfolio’s 
+
+
+performance against the benchmark accounting for 
+differences in risk. 
+
+
+pa Ele) Els) 
+o(r-5) 
+ISBN: 978-1-0788-3748-4 
+
+
+9"781078"837484 
+
+
+©2023 Kaplan, Inc. All Rights Reserved. 
+
+
+Appraisal ratio is calculated as alpha divided by the 
+standard deviation of the residual/unsystematic risk 
+(the standard error of regression). 
+a 
+AR= = 
+
+
+Sortino ratio only considers the standard deviation 
+of the downside risk where r, refers to the 
+minimum acceptable return (MAR) and (6,,) refers 
+to target semistandard deviation. 
+E()) -h 
+2p 
+Capture ratios determine the manager's relative 
+performance when markets are up or down. 
+Capture is calculated as portfolio return divided by 
+benchmark return. The capture ratio is calculated as 
+upside capture divided by downside capture. 
+‘Type I and II errors in hiring managers and 
+continuation decisions 
++ Null hypothesis (H,) is that there is no value 
+added. 
+* Type I error is when the null hypothesis is rejected 
+when in fact there was no value added. 
+
+
+* Type II error is when the null hypothesis is not 
+rejected when in fact there was value added. 
+
+
+SRp = 
+
+
+CASES IN PORTFOLIO 
+
+
+MANAGEMENT AND RISK 
+MANAGEMENT 
+
+Calculating life insurance needs 
+
+Human life value method estimates the amount of future 
+
+earnings that must be replaced. 
+
+1. Start with the current amount of after-tax income 
+to be replaced 
+
+2. Subtract annual expenses attributable to the 
+person passing away 
+
+3. Add any employee benefits such as contributions 
+to pension plans that would not be earned 
+
+á. Gross up to a required pretax payout 
+
+5. Use the growth-adjusted discount rate (r*) to 
+calculate the present value of the pretax annuity due. 
+‘These calculations use the growth-adjusted discount 
+rate (r*) entered as I/Y on your financial calculator to 
+calculate a growing annuity due (beginning of period 
+payments) with the calculator in BGN mode. 
+r=(1+s/(1 +) 
+where: 
+r = annual discount rate 
+g = annual growth rate 
+
+6. Subtract existing life insurance = additional life 
+insurance needs 
+
+
+Needs analysis method estimates the amount needed to 
+
+cover living expenses, 
+
+1. Determine the total cash needs (funeral, 
+emergency fund, debts) 
+
+2, Plus the capital needs which are the PV of surviving 
+spouse's annual living expenses minus PV of 
+survivors income until retirement using the growth- 
+adjusted discount rate r* = total financial needs 
+
+3. Subtract the capital available (savings) 
+
+á. Less PV of vested retirement accounts attributable to 
+the surviving spouse = additional life insurance needs 
+
+
+* Review the SchweserNotes™ and/or Module Videos. 
+
+
+ETHICS (INCLUDING GIPS) 
+
+
+Review the SchweserNotes™ and/or Module 
+Videos and questions in the SchweserNotes™, 
+CFA’ text, and SchweserPro™ Qbank. 
+
+

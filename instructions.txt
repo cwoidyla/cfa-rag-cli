@@ -1,0 +1,437 @@
+RAG Command-Line Application: Step-by-Step Implementation Guide
+================================================================
+
+Goal: Build a CLI app that lets you ask natural-language questions against a
+folder of text files (CFA study materials), using retrieval-augmented
+generation (RAG).
+
+Home directory: /Users/conrad/stanford
+Project folder: /Users/conrad/stanford/rag_cli
+
+Source documents: /Users/conrad/stanford/cfa/cfa_txt/
+  82 .txt files — CFA Level 1, 2, and 3 study volumes (2022-2025),
+  already extracted from PDF, no conversion needed.
+
+Stack (mirrors the course notebooks):
+  - llama-index       — RAG orchestration (indexing, retrieval, querying)
+  - OpenAI            — embeddings (text-embedding-3-small) + LLM (gpt-4o)
+  - FAISS             — local vector store for fast similarity search
+  - argparse          — CLI argument handling
+
+
+================================================================
+STEP 1 — Set up the project environment
+================================================================
+
+1a. Create the project folder under the home directory:
+
+    cd /Users/conrad/stanford
+    mkdir rag_cli && cd rag_cli
+    python -m venv .venv
+    source .venv/bin/activate
+
+1b. Install dependencies (no pypdf needed — files are already .txt):
+
+    pip install llama-index \
+                llama-index-vector-stores-faiss \
+                llama-index-readers-file \
+                faiss-cpu \
+                openai \
+                python-dotenv
+
+1c. Set your OpenAI API key — put it in a .env file at the project root:
+
+    /Users/conrad/stanford/rag_cli/.env
+    -----------------------------------------
+    OPENAI_API_KEY=sk-...
+
+    Load it in main.py with:
+        from dotenv import load_dotenv
+        load_dotenv()
+
+
+================================================================
+STEP 2 — Copy the source documents into docs/
+================================================================
+
+The CFA text files live at /Users/conrad/stanford/cfa/cfa_txt/.
+Copy them into the project's docs/ folder:
+
+    cp -r /Users/conrad/stanford/cfa/cfa_txt /Users/cornell/stanford/rag_cli/docs
+
+Final layout:
+
+    /Users/conrad/stanford/rag_cli/
+    ├── docs/
+    │   ├── CFA LV1 2022 - Glossary_djvu.txt
+    │   ├── CFA LV1 2022 - Volume 1 - Quantitative Methods_djvu.txt
+    │   ├── CFA LV1 2022 - Volume 2 - Economics, Financial Statement Analysis_djvu.txt
+    │   └── ... (82 .txt files total)
+    ├── storage/          ← created by the app to persist the FAISS index
+    ├── main.py
+    ├── requirements.txt
+    └── .env              ← add to .gitignore
+
+
+================================================================
+STEP 3 — Load the text files
+================================================================
+
+SimpleDirectoryReader reads all .txt files in docs/ automatically.
+No pypdf or conversion step required.
+
+    from llama_index.core import SimpleDirectoryReader
+
+    documents = SimpleDirectoryReader(
+        input_dir="./docs",
+        required_exts=[".txt"],
+        raise_on_error=True,
+    ).load_data()
+
+This returns a list of Document objects, one per file by default.
+
+
+================================================================
+STEP 4 — Chunk the documents
+================================================================
+
+Each 82-file corpus can be very large. Chunking splits the text into
+smaller overlapping pieces so embeddings stay precise and retrieval
+returns the right passage rather than an entire volume.
+
+    from llama_index.core import Settings
+
+    Settings.chunk_size = 1000      # tokens per chunk
+    Settings.chunk_overlap = 50     # overlap between consecutive chunks
+
+llama-index applies these globally when building the index in Step 5.
+
+
+================================================================
+STEP 5 — Build the vector index with FAISS
+================================================================
+
+Each chunk is embedded with text-embedding-3-small (1536 dimensions) and
+stored in a FAISS flat L2 index for fast similarity search.
+
+    import faiss
+    from llama_index.core import VectorStoreIndex, StorageContext
+    from llama_index.vector_stores.faiss import FaissVectorStore
+
+    EMBED_DIM = 1536   # dimensions for text-embedding-3-small
+
+    faiss_index = faiss.IndexFlatL2(EMBED_DIM)
+    vector_store = FaissVectorStore(faiss_index=faiss_index)
+    storage_context = StorageContext.from_defaults(vector_store=vector_store)
+
+    index = VectorStoreIndex.from_documents(
+        documents,
+        storage_context=storage_context,
+        show_progress=True,
+    )
+
+Note: embedding 82 large CFA volumes will take a few minutes and consume
+OpenAI API credits. Run this once, then rely on the persisted index (Step 6).
+
+
+================================================================
+STEP 6 — Persist the index to disk
+================================================================
+
+Save the index so you never have to re-embed the full corpus again.
+
+    STORAGE_DIR = "./storage"
+
+    # Save after first build
+    index.storage_context.persist(persist_dir=STORAGE_DIR)
+
+    # On subsequent runs, load from disk instead of rebuilding
+    import os
+    from llama_index.core import load_index_from_storage
+
+    if os.path.exists(STORAGE_DIR):
+        vector_store = FaissVectorStore.from_persist_dir(STORAGE_DIR)
+        storage_context = StorageContext.from_defaults(
+            vector_store=vector_store, persist_dir=STORAGE_DIR
+        )
+        index = load_index_from_storage(storage_context=storage_context)
+    else:
+        # build from scratch (Steps 3-5), then persist
+
+
+================================================================
+STEP 7 — Add a router for summarization vs. fact retrieval
+================================================================
+
+Following the "RAG with Router" notebook pattern, use two query engines:
+  - SummaryIndex     → for broad questions ("summarize portfolio management
+                        concepts", "what are the key themes in fixed income?")
+  - VectorStoreIndex → for specific fact retrieval ("what is the formula
+                        for Macaulay duration?")
+
+PydanticSingleSelector uses gpt-4o to route each query to the right engine.
+
+SummaryIndex does NOT require re-embedding. The --index step already saves
+all nodes in docstore.json via storage_context.persist(). On each load,
+SummaryIndex is rebuilt from the persisted docstore nodes in memory — no
+API calls, no re-indexing required.
+
+    from llama_index.core import SummaryIndex, load_index_from_storage
+    from llama_index.core.query_engine import RouterQueryEngine
+    from llama_index.core.selectors import PydanticSingleSelector
+    from llama_index.core.tools import QueryEngineTool
+
+    # Rebuild SummaryIndex from persisted docstore nodes
+    nodes = list(index.storage_context.docstore.docs.values())
+    summary_index = SummaryIndex(nodes)
+
+    summary_tool = QueryEngineTool.from_defaults(
+        query_engine=summary_index.as_query_engine(
+            response_mode="tree_summarize", use_async=False
+        ),
+        description="Useful for summarization questions about the CFA material",
+    )
+    vector_tool = QueryEngineTool.from_defaults(
+        query_engine=index.as_query_engine(similarity_top_k=5),
+        description="Useful for retrieving specific facts or formulas from the CFA material",
+    )
+
+    query_engine = RouterQueryEngine(
+        selector=PydanticSingleSelector.from_defaults(),
+        query_engine_tools=[summary_tool, vector_tool],
+    )
+
+Note: use_async=False is required in a CLI (non-async) context. The Jupyter
+notebooks use use_async=True, which works because the notebook event loop
+handles it; that setting will error in a plain Python script.
+
+WARNING: Summarization routes to SummaryIndex, which passes ALL nodes
+(~19,000+ for the CFA corpus) through gpt-4o via tree_summarize. This can
+take several minutes and consume significant API credits. Use targeted
+summary questions ("summarize fixed income concepts") rather than
+corpus-wide summaries to limit cost.
+
+
+================================================================
+STEP 8 — Build the CLI interface
+================================================================
+
+Wire everything into a simple argparse CLI with three modes:
+
+  --index   : (re)build the index from docs/
+  --query   : ask a single question and exit
+  --chat    : enter an interactive multi-turn session
+  --sources : print source document citations (opt-in)
+  --chunks  : print retrieved chunk text alongside citations (implies --sources)
+
+    import argparse
+    import os
+    from dotenv import load_dotenv
+
+    load_dotenv()
+
+    def main():
+        parser = argparse.ArgumentParser(description="CFA RAG Query CLI")
+        parser.add_argument("--docs",  default="./docs",    help="Text files folder")
+        parser.add_argument("--store", default="./storage", help="Index folder")
+        parser.add_argument("--index", action="store_true", help="Rebuild index")
+        parser.add_argument("--query", type=str,            help="Single question to ask")
+        parser.add_argument("--chat",  action="store_true", help="Interactive chat mode")
+        args = parser.parse_args()
+
+        if args.index:
+            build_and_save_index(args.docs, args.store)
+            print("Index built and saved.")
+
+        if args.query:
+            engine = load_query_engine(args.store)
+            response = engine.query(args.query)
+            print("\nAnswer:", response)
+
+        if args.chat:
+            run_chat(args.store)
+
+    if __name__ == "__main__":
+        main()
+
+Usage examples:
+
+    cd /Users/conrad/stanford/rag_cli
+    source .venv/bin/activate
+
+    # First run — build the index (do this once)
+    python main.py --index
+
+    # Ask a single question
+    python main.py --query "What is the Macaulay duration formula?"
+    python main.py --query "Explain the differences between LIFO and FIFO"
+
+    # Interactive chat
+    python main.py --chat
+
+
+================================================================
+STEP 9 — Add interactive chat mode with memory
+================================================================
+
+For multi-turn conversations (follow-up questions, exam-style drilling),
+swap the query engine for a chat engine. This mirrors the "Adding memory"
+section of the Basic RAG notebook.
+
+    def run_chat(storage_dir):
+        index = load_index(storage_dir)
+        chat_engine = index.as_chat_engine(chat_mode="simple", verbose=False)
+
+        print("CFA RAG Chat — type 'exit' to quit\n")
+        while True:
+            user_input = input("You: ").strip()
+            if user_input.lower() in ("exit", "quit"):
+                break
+            response = chat_engine.chat(user_input)
+            print(f"Bot: {response}\n")
+
+This lets you ask a question, get an answer, then ask a follow-up like
+"Can you give me a practice question on that?" and the engine remembers
+the prior context.
+
+
+================================================================
+STEP 10 — Show source document citations
+================================================================
+
+Source citations are opt-in. Pass --sources to print the list of CFA volumes
+whose chunks contributed to an answer. Pass --chunks to also print the full
+retrieved passage text (--chunks implies --sources).
+
+llama-index attaches the retrieved chunks to response.source_nodes. Each node
+carries metadata["file_name"] set automatically by SimpleDirectoryReader.
+
+    def print_sources(response, show_chunks=False):
+        if not getattr(response, "source_nodes", None):
+            return
+        print("Sources:")
+        for i, node in enumerate(response.source_nodes, 1):
+            fname = node.metadata.get("file_name", "unknown")
+            print(f"  [{i}] {fname}")
+            if show_chunks:
+                print(f"      {node.text.strip()}\n")
+
+Gate the call on the flags so sources are silent by default:
+
+    # --query mode
+    if args.sources or args.chunks:
+        print_sources(response, show_chunks=args.chunks)
+
+    # --chat mode (pass show_sources into run_chat)
+    if show_sources:
+        print_sources(response, show_chunks=show_chunks)
+
+The chunk text lives in node.text and is set automatically by llama-index
+when the document is split during indexing.
+
+Note: chat_mode="simple" uses a plain LLM with no retrieval and will never
+have source_nodes. Switch to chat_mode="condense_question" so each turn
+queries the index and populates source_nodes.
+
+    chat_engine = index.as_chat_engine(
+        chat_mode="condense_question", verbose=False
+    )
+
+
+================================================================
+STEP 11 — Session logging
+================================================================
+
+Every invocation (--index, --query, --chat) automatically creates a
+timestamped log file in logs/:
+
+    logs/session_YYYYMMDD_HHMMSS.log
+
+The log captures three things:
+  1. All stdout — answers, source citations, chunk text (via _Tee on sys.stdout)
+  2. All Python logger messages — INFO/WARNING/DEBUG (via FileHandler on root logger)
+  3. Chat user input — each "You: <input>" line written explicitly since
+     input() bypasses stdout
+
+Implementation sketch:
+
+    class _Tee:
+        def __init__(self, stream, log_file):
+            self._stream = stream
+            self._log = log_file
+        def write(self, data):
+            self._stream.write(data)
+            self._log.write(data)
+            self._log.flush()
+        def flush(self):
+            self._stream.flush()
+            self._log.flush()
+        def __getattr__(self, name):
+            return getattr(self._stream, name)
+
+    def _setup_session_log(logs_dir):
+        os.makedirs(logs_dir, exist_ok=True)
+        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+        log_path = os.path.join(logs_dir, f"session_{ts}.log")
+        log_file = open(log_path, "w", buffering=1, encoding="utf-8")
+        sys.stdout = _Tee(sys.__stdout__, log_file)
+        file_handler = logging.FileHandler(log_path, encoding="utf-8")
+        file_handler.setFormatter(logging.Formatter(
+            "%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S"
+        ))
+        logging.getLogger().addHandler(file_handler)
+        return log_file, log_path
+
+Call _setup_session_log() in main() after confirming at least one action flag
+is set (so --help doesn't create empty log files). Pass the returned log_file
+handle into run_chat() so user input can be written there too.
+
+Add logs/ to .gitignore — it can grow large and contains session data.
+
+
+================================================================
+STEP 12 — Final project structure
+================================================================
+
+    /Users/conrad/stanford/rag_cli/
+    ├── docs/               ← 82 CFA .txt files (copied from cfa/cfa_txt)
+    ├── storage/            ← auto-created; holds the persisted FAISS index
+    ├── logs/               ← auto-created; per-session .log files
+    ├── main.py             ← CLI entry point (Steps 3-10 assembled here)
+    ├── requirements.txt
+    └── .env                ← OPENAI_API_KEY (add to .gitignore)
+
+requirements.txt:
+    llama-index
+    llama-index-vector-stores-faiss
+    llama-index-readers-file
+    faiss-cpu
+    openai
+    python-dotenv
+
+
+================================================================
+QUICK-START CHEAT SHEET
+================================================================
+
+    # 1. Navigate to project
+    cd /Users/conrad/stanford/rag_cli
+    source .venv/bin/activate
+
+    # 2. Copy CFA docs (one time)
+    cp -r /Users/conrad/stanford/cfa/cfa_txt/* ./docs/
+
+    # 3. Add API key to .env
+    echo "OPENAI_API_KEY=sk-..." > .env
+
+    # 4. Install dependencies
+    pip install -r requirements.txt
+
+    # 5. Build index (one time, or when docs change)
+    python main.py --index
+
+    # 6. Query
+    python main.py --query "What is the CFA Level 1 formula for Sharpe ratio?"
+
+    # 7. Chat mode
+    python main.py --chat
