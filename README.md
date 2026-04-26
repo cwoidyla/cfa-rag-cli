@@ -1,0 +1,142 @@
+# CFA RAG CLI
+
+A command-line tool for asking natural-language questions against a corpus of CFA study materials (Level 1, 2, and 3 — 2022–2025 editions) using retrieval-augmented generation (RAG).
+
+## How it works
+
+1. **Chunking** — each document is split into 1,000-token chunks with a 50-token overlap so embeddings stay precise and retrieval returns the right passage rather than an entire volume.
+2. **Indexing** — chunks are embedded with OpenAI's `text-embedding-3-small` (1,536 dimensions) and stored in a FAISS flat L2 index on disk.
+3. **Retrieval** — at query time the top 5 most similar chunks are retrieved from the index.
+4. **Generation** — the retrieved chunks are passed to `gpt-4o` as context to synthesize an answer.
+5. **Citations** — every response lists the source CFA volumes whose chunks contributed to the answer, with an optional flag to print the raw chunk text.
+
+**Query routing** — `--query` uses a `RouterQueryEngine` backed by `gpt-4o` that automatically selects between two engines per question:
+- **SummaryIndex** (`tree_summarize`) for broad questions: *"summarize key fixed income concepts"*, *"what are the main themes in portfolio management?"*
+- **VectorStoreIndex** (top-5 similarity) for specific facts: *"what is the Macaulay duration formula?"*, *"explain the difference between LIFO and FIFO"*
+
+The `SummaryIndex` is rebuilt in memory from the persisted `docstore.json` on each run — no re-embedding needed.
+
+> **Cost warning:** summarization queries route to `SummaryIndex` and pass all ~19,000 nodes through `gpt-4o` via `tree_summarize`. This can take several minutes and consume significant API credits. Use targeted questions rather than asking for a full corpus summary.
+
+**Chat mode** uses `condense_question` — follow-up questions are first condensed with prior conversation history into a single standalone query before hitting the index, so context carries across turns without inflating the retrieval prompt.
+
+**Stack:** [llama-index](https://github.com/run-llama/llama_index) · [FAISS](https://github.com/facebookresearch/faiss) · [OpenAI](https://platform.openai.com/) · Python 3.10+
+
+## Setup
+
+### 1. Clone and create a virtual environment
+
+```bash
+git clone <repo-url>
+cd rag_cli
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Add your OpenAI API key
+
+Create a `.env` file in the project root:
+
+```
+OPENAI_API_KEY=sk-...
+```
+
+### 4. Add documents
+
+Place `.txt` files in the `docs/` folder. The tool reads all `.txt` files in that directory.
+
+```
+rag_cli/
+└── docs/
+    ├── CFA LV1 2025 - Volume 01 - Quantitative Methods.txt
+    ├── CFA LV2 2025 - Volume 01 - ...
+    └── ...
+```
+
+> The corpus this tool was built for is 82 CFA Level 1/2/3 study volumes (2022–2025), extracted from PDF to `.txt` in advance. No PDF conversion step is required.
+
+### 5. Build the index
+
+Embeds all documents and saves a FAISS index to `storage/`. Only needed once, or when documents change.
+
+```bash
+python main.py --index
+```
+
+> This calls the OpenAI embeddings API and may take several minutes for large corpora.
+
+## Usage
+
+### Single query
+
+```bash
+python main.py --query "What is the Macaulay duration formula?"
+python main.py --query "Explain the differences between LIFO and FIFO"
+```
+
+### Interactive chat
+
+Multi-turn conversation with memory — follow-up questions retain prior context.
+
+```bash
+python main.py --chat
+```
+
+Type `exit` or `quit` to end the session.
+
+### Show source chunks
+
+Append `--chunks` to any mode to print the retrieved passage text alongside the source filenames.
+
+```bash
+python main.py --query "What is the Sharpe ratio?" --chunks
+python main.py --chat --chunks
+```
+
+### Rebuild the index and query in one step
+
+```bash
+python main.py --index --query "What is convexity?"
+```
+
+### All flags
+
+| Flag | Description |
+|------|-------------|
+| `--index` | (Re)build the FAISS index from `docs/` |
+| `--query TEXT` | Ask a single question and exit |
+| `--chat` | Interactive multi-turn chat session |
+| `--chunks` | Print retrieved chunk text alongside source citations |
+| `--docs PATH` | Path to documents folder (default: `./docs`) |
+| `--store PATH` | Path to index storage folder (default: `./storage`) |
+| `--verbose` | Enable DEBUG-level logging |
+
+## Project structure
+
+```
+rag_cli/
+├── docs/          # Source .txt files (not committed)
+├── storage/       # Persisted FAISS index (not committed)
+├── main.py        # CLI entry point
+├── requirements.txt
+├── .env           # OpenAI API key (not committed)
+└── .gitignore
+```
+
+## .gitignore
+
+Make sure `storage/` and `.env` are excluded:
+
+```
+.env
+storage/
+docs/
+.venv/
+__pycache__/
+```
