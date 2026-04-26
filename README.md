@@ -110,6 +110,17 @@ python main.py --query "What is the Sharpe ratio?" --chunks
 python main.py --chat --chunks
 ```
 
+### Investment analysis (AnalystZero mode)
+
+Run a structured Buy / Hold / Sell analysis grounded in CFA methodology. Provide a plain-English description of the stock and its key inputs:
+
+```bash
+python main.py --analyze "AAPL trading at $180, TTM EPS $6.50, 5yr revenue growth 8%, beta 1.2, WACC est. 9%"
+python main.py --analyze "TSLA at $250, P/E 60x, FCF negative, beta 2.1, high growth expectations" --sources
+```
+
+The analysis runs three targeted retrievals from the CFA index — valuation methodology, risk frameworks, and behavioral biases — then synthesizes them into four labeled sections: **VALUATION**, **RISK ASSESSMENT**, **BEHAVIORAL BIAS CHECK**, and **RECOMMENDATION**.
+
 ### Rebuild the index and query in one step
 
 ```bash
@@ -122,6 +133,7 @@ python main.py --index --query "What is convexity?"
 |------|-------------|
 | `--index` | (Re)build the FAISS index from `docs/` |
 | `--query TEXT` | Ask a single question and exit |
+| `--analyze TEXT` | Run a structured CFA-grounded investment analysis (AnalystZero) |
 | `--chat` | Interactive multi-turn chat session |
 | `--sources` | Print source document citations for each answer |
 | `--chunks` | Print retrieved chunk text alongside source citations (implies `--sources`) |

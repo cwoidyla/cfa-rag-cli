@@ -235,6 +235,83 @@ def print_sources(response, show_chunks: bool = False):
             print(f"      {node.text.strip()}\n")
 
 
+def run_analysis(stock_description: str, index=None, storage_dir: str = STORAGE_DIR, show_sources: bool = False, show_chunks: bool = False):
+    import openai
+
+    if not stock_description.strip():
+        log.error("--analyze requires a non-empty stock description.")
+        return
+
+    if index is None:
+        index = load_index(storage_dir)
+
+    retriever = index.as_retriever(similarity_top_k=5)
+
+    log.info("Retrieving CFA valuation methodology ...")
+    val_nodes = retriever.retrieve(
+        "DCF discounted cash flow intrinsic value P/E EV/EBITDA relative valuation equity"
+    )
+    log.info("Retrieving CFA risk frameworks ...")
+    risk_nodes = retriever.retrieve(
+        "CAPM beta systematic unsystematic risk equity risk premium required rate of return"
+    )
+    log.info("Retrieving CFA behavioral finance frameworks ...")
+    bias_nodes = retriever.retrieve(
+        "behavioral biases anchoring overconfidence confirmation bias recency bias investment"
+    )
+
+    def _nodes_to_text(nodes):
+        return "\n\n---\n\n".join(n.node.text.strip() for n in nodes) if nodes else "(no relevant content retrieved)"
+
+    system_prompt = (
+        "You are AnalystZero, an AI research analyst grounded strictly in CFA-level methodology.\n"
+        "You will be given retrieved excerpts from the CFA curriculum covering valuation, risk, and "
+        "behavioral finance, plus a description of a stock and its key inputs.\n\n"
+        "Produce a structured investment analysis with exactly four labeled sections:\n\n"
+        "## VALUATION\n"
+        "Apply DCF or relative valuation (whichever fits the inputs provided). State all assumptions "
+        "explicitly. Show your step-by-step reasoning.\n\n"
+        "## RISK ASSESSMENT\n"
+        "Identify and quantify key risks using CAPM, beta, and CFA risk frameworks. Distinguish "
+        "systematic from unsystematic risk where relevant.\n\n"
+        "## BEHAVIORAL BIAS CHECK\n"
+        "Flag any behavioral biases (anchoring, overconfidence, confirmation bias, recency bias, etc.) "
+        "that could distort this analysis or the inputs provided.\n\n"
+        "## RECOMMENDATION\n"
+        "State Buy / Hold / Sell with a concise, evidence-based rationale that ties back to your "
+        "valuation and risk findings. Every claim must be traceable to the provided CFA context."
+    )
+
+    user_prompt = (
+        f"[STOCK / COMPANY INPUTS]\n{stock_description}\n\n"
+        f"[CFA VALUATION CONTEXT]\n{_nodes_to_text(val_nodes)}\n\n"
+        f"[CFA RISK CONTEXT]\n{_nodes_to_text(risk_nodes)}\n\n"
+        f"[CFA BEHAVIORAL FINANCE CONTEXT]\n{_nodes_to_text(bias_nodes)}"
+    )
+
+    client = openai.OpenAI()
+    log.info("Running AnalystZero analysis ...")
+    completion = client.chat.completions.create(
+        model="gpt-4o",
+        temperature=0.2,
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user",   "content": user_prompt},
+        ],
+    )
+    print(f"\n{completion.choices[0].message.content}\n")
+
+    if show_sources:
+        for label, nodes in [("Valuation", val_nodes), ("Risk", risk_nodes), ("Behavioral Biases", bias_nodes)]:
+            if nodes:
+                print(f"--- {label} Sources ---")
+                for i, n in enumerate(nodes, 1):
+                    fname = n.node.metadata.get("file_name", "unknown")
+                    print(f"  [{i}] {fname}")
+                    if show_chunks:
+                        print(f"      {n.node.text.strip()}\n")
+
+
 def run_chat(index=None, storage_dir: str = STORAGE_DIR, show_sources: bool = False, show_chunks: bool = False, log_file=None):
     if index is None:
         index = load_index(storage_dir)
@@ -271,6 +348,7 @@ def main():
     parser.add_argument("--index",   action="store_true", help="(Re)build the index from docs/")
     parser.add_argument("--query",   type=str,            help="Single question to ask")
     parser.add_argument("--chat",    action="store_true", help="Interactive multi-turn chat")
+    parser.add_argument("--analyze", type=str,            help="Stock/company inputs for a structured AnalystZero investment analysis")
     parser.add_argument("--sources", action="store_true", help="Print source document citations for each answer")
     parser.add_argument("--chunks",  action="store_true", help="Print retrieved chunk text alongside sources (implies --sources)")
     parser.add_argument("--verbose", action="store_true", help="Enable DEBUG-level logging")
@@ -279,7 +357,7 @@ def main():
     if args.verbose:
         logging.getLogger().setLevel(logging.DEBUG)
 
-    if not args.index and not args.query and not args.chat:
+    if not args.index and not args.query and not args.chat and not args.analyze:
         parser.print_help()
         return
 
@@ -304,6 +382,12 @@ def main():
         print(f"\nAnswer: {response}\n")
         if args.sources or args.chunks:
             print_sources(response, show_chunks=args.chunks)
+
+    if args.analyze:
+        if not os.path.exists(args.store):
+            log.error("No index found at %s. Run with --index first.", args.store)
+            return
+        run_analysis(args.analyze, index=loaded_index, storage_dir=args.store, show_sources=args.sources or args.chunks, show_chunks=args.chunks)
 
     if args.chat:
         if not os.path.exists(args.store):
