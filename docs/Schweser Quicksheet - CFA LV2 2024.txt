@@ -1,0 +1,1358 @@
+nv 1 9 
+
+
+CnrricAL CONCEPTS FOR THE 2024 CFA* "EXAM 
+
+
+QUANTITATIVE METHODS 
+
+
+MULTIPLE REGRESSION 
+Coefficient of Determination, R* 
+
+
+icc nfrationeriterion (AIC und 
+' Bayesian information criteria (BIC): 
+AIC used if the pod isto havea beer forecast, 
+“while BIC is ve iF he goal ia beter goodness of 
+Tic Lower value of each are bete. 
+F-statstic to evaluate nested model 
+Ja 
+[CIE 
+ib end (n= 1) degree of recom 
+‘ten statistic to evaluate overall model Bt 
+pL LUSSO 
+TIE 
+
+
+Model Misspecification 
++ Omitting variable (rac should be included). 
++ Variable should be amdormed (for lica). 
+* appropriate scaling o e arabe. 
+
+* Incorrectly pooling data (diferent regime). 
+
+
+Regression Analysis—Problems 
++ Heleroskedasticity: Nos-constan eror variance 
+‘Detect with seater plot or Breusch-Papan et. 
+Correct with White-corrected standard erron-. 
+
+^ Autocorrelation: Cortlaion among erior 
+terms, Detect with Dutbin-Watson (DW) et 
+vr Breueh-Godfey (BG) tet Corer wing 
+robust (aka Newey-We corrected) standard 
+
+
+E 
+‘+ Multicolinearty: High coeaion umong Xo 
+xiii e engine Doe 
+ing VIE Cortect diopping correlated X 
+
+p 
+
+
+Fe 
+
+
+‘Variance inflation factor (VIF) o quantify 
+moltcolieri: VIF, = 1 (1 — RÀ 
+Cook's distance (D) desi influential dats points 
+
+
+D,» Vn — likely an influential data point 
+
+
+Logis eresion (logi) model: 
+nm 
+ee 
+P.— odds | (1 + odd) =1/ (+e 9 
+
+
+‘TIME-SERIES ANALYSIS. 
+Linear wend mode y,= b, + bje+ 
+Log ica end made: lay.) =b, + b,c +6, 
+Covariance inary: Mess an variance able 
+overtime To conces ime eric corner 
+‘inary: (1) plo dat, (2) ege n AR mode 
+and vox conebations or Ido Dicke. Fulle tet 
+unit roc Coon logged dependen vale 1 
+Senes eh rn ot orare riora. 
+Fs diferencing wil fin ciat he uit oot 
+Autoregresive (AR) model Specified corre i 
+‘ordain fread nor gnam 
+Mearesning lend for AR = c 
+RMSE: Square rot of vage quae er 
+Random Walk Time Series 
+
+sents, 
+Seasonality Indicate by wal signe 
+(mereces esca 
+ARCH: Deed by oximating: 
+
+Menta Pn 
+
+
+Variance of ARCH series: 
+e, 
+
+MACHINE LEARNING. 
+
+Supervised learning; Algorithm uses labeled. 
+
+rino daa vo mane elton 
+
+nsapervied learning: Aoi xe unl 
+
+data determine the erature of he di 
+earning alpsithae: Eg, neural erui 
+
+perse pecuaria 
+
+Preichon cron Used in image ropniion, 
+
+orsa lnguage proce et 
+
+BIG DATA PROJECTS 
+
+Preparing Data 
+
+Normalization: Scale values bereren 0 and 1 
+
+
+Fl score = 2x P RI + RY 
+
+Reiser operating characteristic (ROC: Shows 
+adest herwecn fale poutine and tue positive 
+Rost mean square eoe RMSED Used when the 
+
+
+CURRENCY EXCHANGE RATES 
+Bidcad spread — atk quote — bid quote 
+‘Crom rates with bid-ak spreads: 
+
+
+(8, - @* po 
+(8. - (9. 
+
+
+Corrency arbittage "Up the e theask” 
+
+Forward premium — (forward price) — (spot price) 
+
+‘Value of fel currency contract pror o expiration: 
+(Fr, — FP (contrac site) 
+
+
+m 
+
+
+Covered interes rate party: 
+
+
++n (2), 
+ve) 
+
+
+ncvered interest at parity: 
+
+EIAS) s m Ry ~ 
+Fisher elation: 
+
+Baa Ry + Blination) 
+Internationa Fisher relation: 
+
+[S Eünfuion — Eünlliung 
+Relative purchasing power parity: Hiph inflation 
+‘ate lead wo cutteney depreciation. 
+
+AS 9, inflation , — inationy, 
+
+her NAS og = change in pet price (ALB) 
+Profit on FX carry trade — intrest iferenial — 
+change in the ypot rate of investment currency 
+Mundell Fleming model Impact of monetary 
+and fal polices on ier rates & eachange 
+rates Under high capital mobility, expansionary 
+monetary poicytetnetive Fiscal poly — low 
+rere rates — currency deprecation, Under 
+low capital mobili, expansionary monetary 
+poliyfexpansionay ical policy — current 
+account deficits — curteney depreciation 
+Dornbusch overshooting model: Restrictive 
+monetary policy — short-term appreciation of 
+currency, then slow depreciation to PPP value 
+ECONOMIC GROWTH 
+‘Cobb-Douglas production function: 
+
+Ye TELS 
+Labor produci: 
+
+‘output per wotker YIL = T(KIL* 
+
+Growth accounting: 
+growih rate in potential GDP 
+= long-term growth rte of technology 
+(long-term growth rate of capital) 
++ (1 — o) (long-term growih rte of abor] 
+veh atin potential GOP. 
+= long-icem growth ae of abr fore 
+longs grow rat in abor 
+produci 
+Classical Growth Theory 
++ Real GDP/peron revers to suience lve, 
+
+
+ru 
+
+
+ch nt 
+
+[Neoclassical Growth Theory 
+
++ Sustainable growib rates a funcion of 
+‘population growth labors share of income, and 
+the rate of technological advancement 
+
++ Growib rt ia labor producit driven only by 
+improvement in technology. 
+
+^ Assumes diminishing returns to pital. 
+
+
+ar 
+Endogenous Growth Theory 
+^ Mnvestment in capital ean have constant esas. 
+^in savings rte — permanent | in growth rate 
++ RAD expenditures technological progres. 
+ECONOMICS OF REGULATION 
+Classifications of Regulations 
++ Sater: av made by legislative bodies 
+Ainsi regulation sued by government. 
++ Julia uo Filings o he cour. 
+‘Clusitications of Regulators 
+* Can be porernment agencies independen. 
+^. Independent regulators can be SROs or SRB. 
+‘SROs are given government recognition. 
+Self-Regulation in Financial Markews 
+* SROs are more prevalent in common low 
+countics dan in civiblaw counties. 
+Economic Rationdle for Regulatory Intervention 
+* larson fce ini be prom of 
+information 
++ Ésernalie del with provision of puli good. 
+^. Weak competition ~ es innovation, higher pics 
+^. Social objective wach as provision of public goods. 
+
+
+substance ud imerpetatioo of »piation. 
+
+Took of Regulatory Intervention. 
+
++ Price mechanium, restictng o requiring certain 
+sctivites, and provision of public goods or 
+Financing of private project. 
+
+Financial marke gulation: Sk vo protect 
+
+investors and vo ensure sblliy of financial vem. 
+
+Securities market reputations toc dilonur 
+
+mitigat. 
+
+ua ccnp opener oe 
+
+‘Prudential aperiam: Monitoring institutions to 
+
+reduce system-wide sky and protect invests. 
+
+ Anticompetitive Behaviors and Antitrust Laws 
+
+* Discriminatory achive dealing. 
+append dns foreste 
+
+he Shetland enys epee 
+
+mites minus the private benef of regulation. 
+
+
+FINANCIAL STATEMENT ANALYSIS 
+
+
+INTERCORPORATE INVESTMENTS 
+
+‘Accounting for [ntercorporate Investments 
+
+Dnvestment in financial aset: <20% owned, no. 
+
+sigiliant influence. 
+
+* Amortized cost on balance shee: inert and. 
+realized gain/loss on income statement. 
+
+‘+ EVOCI sc FMV with guinsllosesin equi on 
+BIS; dividends, ineres on US. 
+
+‘+ EVPL at FMVs dividends, inset, elie and 
+unrealized gains/loses on US. 
+
+
+Investments in associates: 205-5055 owned, 
+significant ifluence. With equity method, pro 
+raa share of the imetze caring. incen B/S 
+lovstment acount. ako in US. Dividends rezived 
+decrease investment account (div. no n US). 
+Busines combinations: 50° owned. contro 
+Acqiaion method ruined ander US. GAAP 
+and TFRS. Goodwill nor amortized. subjecto 
+annual impairment text All ncs aii, 
+revenue, and esperes of ubidiary ar combined 
+‘ith paren, exchding intercomp. rans If < 100%, 
+seinority iere account fr share not owned. 
+Joint venture: 5% shared control. Equity metho. 
+Financial Effect of Choice of Method 
+
+Equi aquisition, & proportionate coesalidation: 
+
+* Al oce methods report same net iocome. 
+
+1+ Anc, labiliies cqui, revenues and expenses 
+higher under xquiiron vy equity method. 
+
+IFRS AND U.S. GAAP DIFFERENCES 
+
+Taie value investment ín associates: 
+
+TERS - Only fot ventur capa, mutua funds ct. 
+
+US. GAAP - Fair value counting allowed for all 
+
+Goodwill: 
+
+*+ TERS permits cher “paral goodwill” “Yall 
+peodill to value goxtwill and noncontlling 
+‘octet. US. GAAP requie ull good. 
+
+Goodwill impairment processes: 
+
+IFRS — 1 wep (ecnerableamourt v carrying vale). 
+
+U.S, GAAP - 2 sep (identify, mesure amouno) 
+
+‘Acquistion method contingent aset recognition: 
+
+TERS - Contingent uet ae not recognized. 
+
+US. GAAP - Recognised: recorded at it value, 
+
+Prior service cout 
+
+TERS - Recogniand a an expense in PL. 
+
+USS. GAAP Reported in OCI: amoriand vo P&L. 
+
+‘Acouatalgain/loes: 
+
+IFRS — Remenurement jn OCI and pot amortized. 
+
+US. GAAP - OC, mori with condor approach. 
+
+Dividend/intees income and interest expense: 
+
+TERS ~ Ether operating or financing cash lows. 
+
+US. GAAP - Must dinify i operating cath flow, 
+
+EMPLOYEE COMPENSATION. 
+
+Stock Grant 
+
+‘umber of teary sates = asumed proces / 
+
+average share pace during the reporting pend 
+
+
+* Funded status = fir value of plan atets ~ PIBO. 
+7 balance sheet amet under GAAP and TFRS. 
+
+Income Satement 
+‘TERS & GAAP dieron periodic pension cos in 
+income watement. 
+
+* Under GAAP, periodic pension cose in P&L = 
+“crice ant » interest cemt 2 amortization of 
+
+
+‘actuarial (gain) and lowes + amortization of past, 
+
+
+MULTINATIONAL OPERATIONS 
+“Multinational Operations: Choice of Method 
+
+
+‘unchanged 
++ WLC depreciating (appreciating), translated 
+‘nixed ration wil be age smaller. 
+Hyperinflation: GAAP vs IFRS 
+‘ype = cumulative inflation > 10086 over 
+3s GAAP: se temporal method, IFRS: It rotate 
+foreign ct t. for inf 2nd, andae with curren 
+‘tes, Net prch,pomer gain reported in income. 
+ANALYSIS OF FINANCIAL INSTITUTIONS 
+Financia instintione lifer fom other companies 
+due to temic importance and negated ans, 
+‘Basel Ut: Minimum level of capital and liquidity. 
+CAMELS: Capi adequacy Ave quali, 
+Management, Earnings Liquidity and Semis. 
+
+
+n ee ah tsi 
+available stable fundi 
+lese leere emere 
+
+
+= tol invenment income / invested sen 
+Life and heath insures ratios 
+il beef pai (nt prea win an deposi) 
+‘commissions + expenses / (net premiums writen 
++ deposit) 
+QUALITY OF FINANCIAL REPORTS 
+Beneish model: Dec earings manipulation 
+sing igh valen Mscore > ~1.78 (ie ess 
+negative) — potential earings manipulation. 
+High-quality carnings ares 
+1. Sustainable Expecied to recur in future periods, 
+2 Adequate: To cover the companys cos uf epital 
+Earnings mean reversion: Faster for accrual-based 
+camings, specially if ccrul are discretionary. 
+pnm 
+
+
+Indicators of Balance Sheet Quality: Unbiased 
+Ineisorement: completcoes: catty of presentation. 
+INTEGRATION OF FSA TECHNIQUES 
+ROE decomposed (extended DuPont equation) 
+Tee dames EDIT 
+Bundes Burden Margin 
+
+
+noe~ Mb. EB. EB 
+
+
+oval Auet Financial 
+
+
+Tarnaver Leverage 
+ue average aes 
+
+‘verage equity 
+
+Accruals Ratio (balance sheet approach) 
+
+
+accruals ato! 
+
+
+NOS 
+FORE NOR SHE 
+‘Accruals Ratio (cash flow statement approach) 
+oo LINI- CFO — CHI 
+nm etc 
+cash. from. (CGO) 
+Tree ee ics ND 
+= EBIT + moncath charges — 1 working capital 
+FINANCIAL STATEMENT MODELING. 
+Bottom-up analysis Sears with study of an 
+individual company or reportable segments. 
+‘Top-down analysis: Beyins with expectations abour. 
+the expected growth rate of nominal GDP: 
+Economies of scales A» production volume 
+Increases, cots fall anu operating margins rise. 
+Porter's Five Forces. 
++s have len pricing power when che dat 
+‘of substitute products i high & switching ceste 
+p^ 
+* Companies have lew pricing power when the 
+tensty of industry rivalry à high. 
++ Company prospect for earnings growth are 
+Lethe th baring power of pins 
+i 
+
+
+ih 
++ Companies have les pricing power when the 
+power of customers is high 
++ Firmi have more pricing power (and earings 
+growth) when the threat of new entrants is iow. 
+
+
+Cannibalization actor: Prcentage a or 
+prb wien rr v cing products 
+
+
+Sae bed ro forma company model 
+
+1. Estimate revere growih and future revenue. 
+
+2. Eximate COGS, 
+
+3. Eximare SG. 
+
+4, Eximate financing coss. 
+
+5. Estimate income tax expense and cash tes. 
+
+6. Model the balance sheet based on income. 
+statement items and working capital estimates, 
+
+7. Use historia and capital 
+Bue ge teer tussi 
+er PA. 
+
+3. Use he pro forma income satement and 
+balance shee to constuct apro forma ca lw 
+
+
+RATIOS USED IN FINANCIAL ANALYSIS. 
+‘current ratio = - GITE ast — 
+
+arent labilis 
+
+cath + marketable securis 
+hat = P Cable 
+
+Lh mr sec + receivables 
+Aefensive inerval = Eh la see 
+
+
+CORPORATE RESTRUCTURING 
+Actions can include investment (to increase the sine 
+and cope) divestment (to decteae ste ot opel, 
+or restructating (io improve performance). 
+Investment actions include equity investments, 
+Join vencures, and acquisitions o pure growth, 
+synergic, or undervalued args 
+
+Divestment actions, incding les and spn ar 
+‘made w increase growth or profili or reduce rk, 
+Restructuring actions: Cos curing, lance sheet 
+‘restructring, reorganizations. To improve ROIC. 
+Materiales defined by oth i and ft. Large 
+actions arc greater than 1096 of EV. Fit rele to the 
+alignment between the action and expectations, 
+‘Valuation methods for corporate restructuring: 
+include comparable company, comparable. 
+tranacton, and premium paid adipis 
+
+
+EQUITY 
+CORPORATE ISSUERS 
+
+
+DIVIDENDS AND SHARE REPURCHASES. 
+
+
+[Effective as rate = corporate tas ate 
+“+ (1 = corporate ra rate) ndividual ta rav) 
+
+
+dividend coverage — ne income | dividends 
+
+FCFE coverage ratio 
+
+7 FCFE | (dividends + share repurchases) 
+‘Share Repurchases 
+rly teeny) is 
+Hemd ce Rm 
+
+Rationale: (1) tax advantages (2) share price 
+
+suppor, D) increase ixibili, (9) ofeting 
+
+dilution by wock options, ad (5) lever 
+ESG CONSIDERATIONS 
+Board of dicio can be vrvcramd ether as 4 
+ingletie boand of internal (cucativel and eximmal 
+{non-excutive directo, ora twortered board 
+{management board is ovencen by ssupersory 
+bound). 
+‘CEO suatey: CEO is duo chairperson of ihe board. 
+SG-related risk exposures: In ied. income 
+analy, ESG considerations ate primarily conecened 
+‘with downside risk [n oit analys both upside 
+‘opportuni and downside rok ate considered. 
+COST OF CAPITAL: ADVANCED TOPICS 
+Grinold-Kroner mode: 
+
+ERP = [DY + APE=i+G—As|—s, 
+Cost of equity based on DDM: cos of ety (5) 
+= dividend ld (DY) + capital pins vid (CGY) 
+Fama French model: iid erum of wock 
+= ret 3, ERP +3,SMB 4 5, HML 
+Five factor Fama-French extended model: 
+requieed return of tock — +3, ERP = 0, SMB 
++3, HML- 9, RMW +d, CMA 
+
+
+EQUITY VALUATION, 
+Poner's Five Forces of Industry Structure 
+
+
+DISCOUNTED DIVIDEND VALUATION 
+
+Discounted Cash Flow (DCF) Method. 
+
+Use dividend discount modes (DDM) whens 
+
+* Firm has dividend history. 
+
+* Dividend policy i elated vo earings, 
+Minori shareholder perspective 
+
+Use ree ch low (ECE) model when 
+
+2 Fer eae dian pli. 
+*. Dividend policy mot related to earnings 
+
+* FCF i rtl ro pofiabilig. 
+
+
++» Dificilt with unproicable growth pater (ue. 
+multistage model). 
+Present Value of Growth Opportunities. 
+
+
+H.Model 
+
+
+[pase]. [x Hs n] 
+
+sl 
+where: H = half (im year) f high-growe period. 
+
+‘Sustainable growth rate: b ROE. 
+
+
+Required Return From Gordon Growth Model 
+1-00.) 
+
+
+— 
+
+
+FREE CASH FLOW VALUATION. 
+
+
+Free Cash Flow to Firm (FCEF) 
+Asin depen ihe ly NCC: 
+
+* FCEF =NI-> Dep + [int » (1 ~ taxa] 
+= FCIny — WCIm. 
+
+* FCFF— [EBIT » (1 — ax i] + Dep 
+
+~ Flav = Whew. 
+
+* FCFF = {EBITDA » (1 — tax rate) 
+
+“> (Dep * tax rte) ~ FClny ~ WC. 
+
+
+* FCFF = CFO = [Int (1 ~ ex ae] ~ PClne 
+
+
+Free Cash Flow to Equity (FCFE) 
+
+‘+ FCFE = FCFF - lar» (1 — taxe] + Net 
+bortowing. 
+
+* CRE 
+boring. 
+
+* FCFE = NI ~[(1 ~ DR) x (FCIny — Depll 
+= d — DR) x WClm], (Ue front) 
+
+Weighted average cost of 
+
+NACC = (v, * 1) iw, nr tara] 
+
+
+t+ Dep — FCInv ~ WClnv + Nec 
+
+
+IUE Nn 
+
+
+12 Stage ECFE/FCFE Modele 
+‘Step lr Calculate FCF in period. 
+Step 2 Ue singesage FCF model for terminal 
+‘salves end of high growth peri. 
+Sip 3¢ Discount interim FCF and terminal 
+viluevo ime seo to ind wock values we 
+NCC fot FCFF, ror FCFE. 
+PRICE AND EV MULTIPLES 
+Price Earnings (PVE) Ratio 
+Problem with PIE: 
+* eatningy <0, INE meaninglew. 
+*+ Volatile transitory portion of earings makes 
+D D choices 
+‘+ Management discretion over accounting 
+acc reported earings 
+Joitied PIE. 
+
+
+ju eating PE e pi = 
+
+
+nai ing PE = pe = AP 
+
+
+Justified Dividend Yield 
+[) 
+"t 
+‘Normalization Methous 
+* Hoc aras EPS. 
+
+
+* Average ROE. 
+PEG ratio: P/E mip to extings growths 
+
+
+PEG ratio = HE 
+
+
+Price-to-Book (P/B) Ratio 
+apod, 
+
+BV almost always 5 0. 
+
+BV more stable dun EPS. 
+
+"+ Meautes NAV of financial iniutios, 
+
+
+Disadvantage 
+
+*. Size differences cause misleading comparisons. 
+
+"+ Influenced by accounting choices. 
+
++ ON MV doc vo inflionechnology 
+jumied 170 = SE 8 
+
+ Price-to-Sales (P/S) Ratio 
+
+Advantages: 
+
++ Meaningful even for distressed firms. 
+
+D 
+
+
+Not a yoluile a PE ratios. 
+Usefl foe mature. cyclical, and startup femi 
+
+
+Vigil ply Hg rf nd ch own. 
+
+* Does not apeare con tuciur difonons 
+
++ Revenue espgition practice sill doe le. 
+
+st ps = EAE) 
+
+hia prs = C989 (1 ON 
+
+DuPont Model 
+
+Non ur cw dnm eer 
+
+Price-to-Cash Flow Ratios 
+
+
+Adana 
+* Cath low harder to manipulue shan EPS, 
+* More sable an PE 
+
+* Mirigerseumings quality nce. 
+Disdvanagos 
+
++ Dico im eximate tue CFO. 
+
++ FCFE bene bur more vola. 
+
+
+Josited ICR = CHES = 
+
+Method of Comparables 
+
+‘Firm multiple > benchmark implies ovevalond. 
+
+* Firm malle benchmark imple undervalued 
+
++ Fundamental chat affect multiple shoul be 
+‘arr between Bim and Benchmark 
+
+RESIDUAL INCOME VALUATION 
+
+Residual Income Models 
+
+* RE= E(B) = (ROE ~ OB 
+
+* Sigestue RI model 
+
+
+^ Mülivage RI walaton: 
+
+lnwerim high-growth RU} © (PV of eoncising RI) 
+Economic Value Addad* 
+* EVA e NOPAT — SWACC 
+NOPAT ^ ENIT  (1.— d. 
+
+al - COGS — SGA — dep) (0 
+
+PRIVATE COMPANY VALUATION. 
+Private Equity Valuation. 
+
+
+D106 1 [rre] 
+
+
+Toal dont = 1 ~ (1 ~ DLOC\(t— DLOMO), 
+The DLOM varies with the 
+An impending IPO or fm le | DLOM. 
+
+
+i 
+| 
+E 
+
+
+Greue cal and value uncerainy | DLOM. 
+
+
+FIXED INCOME 
+TERM STRUCTURE OF INTEREST RATES. 
+Price of 4 T-period nero-coupon bond- 
+P= 
+
+
+ree 
+ey 
+Forward price of zero-coupon bond: 
+
+
+ling down th yid curve Buying bos 
+engin ables palit aies 
+Ourperforms when yield curve is upward-sloping. 
+Sap spread, — sp rate, — teary yid, 
+‘When adds o yield cure makes PV of 
+
+a bond's cash flows = bond's market price, 
+TED pcd 
+
+= G-month MRR rare) — (3-mondh T-hill rate). 
+MBI-OIS spread: 
+
+MRR rue — “overnight idend ora? ue 
+
+
+Porfolio value v» changes in the yield curve: 
+
+APP = -D/Ax, Dax, - D Ax, 
+
+Lm lel S — nen, C= irit 
+Yield volatility: Long-term = unceruinty repuding 
+the eal economy and inflation. 
+
+Short term — uncertainty re: monetary ali. 
+Lover yid vig gon vet 
+volatili in short-term ye, 
+
+ ARBITRAGE-FREE VALUATION 
+
+Modern erm structure models: 
+
+wb-ndreo vds 
+
+
+BONDS WITH EMBEDDED OPTIONS 
+‘Value of option embedded ín à bond: 
+Va = Vag nt 7 Vola 
+= Vp tnt 7 Va en 
+When ier te ean nene 
+Vetoetal Veoorie caa nd Veadateall 
+pred oping id cure: Re n lover a 
+‘Whe tnt De red vili 
+TG OAS ef all nd doma 
++ Computed OAS of a puable bond increas 
+
+
+ag BV) 
+ay 
+
+
+* ED calle bond) < ED (wright bond). 
+* ED (puable bond) < ED [right bond). 
+‘+ ED (teto-coupon) = maturity of he bond 
+‘+ ED fede bond < maturity of the bond, 
+‘+ ED offlaater = time (yet) to ext rset. 
+‘One-sided duratione Callables have lower down- 
+duration; putables have lower up-duration, 
+Value ofa capped Boater 
+
+— snaigh fouet value — embedded cap value 
+aloe of a floored foster 
+
+straight floater value + embedded Nor value 
+‘Minimum value of convertible bond 
+
+= grater f comveróon vlc ot sight value 
+Conversion value of converse bond 
+
+"marker price of stock » conversion ratio 
+
+
+— pat 
+
+
+{ad name nt. 
+Market conversion price 
+raat pice of corel bond. 
+‘aavenion ratio 
+Market conversion premium per share 
+= maker conversion price ~ sock matket price 
+Market conversion premium ratio 
+marker conversion premium per share 
+T make price of conimon stock 
+Premium over right value. 
+marker price nf convertible bond 
+aig value. 
+Gallable and putable convertible bond value 
+sight value of bond. 
+++ value of cll option on sock. 
+~ value of ell option on bond 
++ value of put option on bond. 
+CREDIT ANALYSIS MODELS 
+Expected exposure: Amount a ky bood investor 
+sands vo Tose before any recovery is factored in. 
+Los given default — low severity exposure 
+Probability of def Lkelhood ín a given year. 
+Credit valuation adjustment (CVA): Sum ofthe 
+present values of expected lasses for cach period. 
+Credit score/rating; Ordina rank; higher bere 
+Return rom bond credit rating migration: 
+ANI modified duration) « (A spread) 
+Structural models of corporate cedit ake 
+* vale of risky debe = value of ridere debe 
+— value of put option onthe company's ners 
++ equity European cll on company auci 
+Reduced form modes: Do not explain why dealt 
+cun, but wainicily model when default occurs 
+Credit spread on a riky bond. 
+= YTM of sky bond — YTM of benchmark 
+CREDIT DEFAULT SWAPS 
+Credit default swap (CDS): Upon credit even, 
+protection buyer compensated by protection seller 
+Index CDS; Multiple borrower, equally weighed. 
+ Defaul Occurrence of a credit event. 
+Common credit events io CDS agreements 
+Bankruptcy lure to pay. reuctuing. 
+CDS spread: Higher for a higher probability of 
+default and fot higher los given dau. 
+Hazard rate = conditional probability of default 
+Expected loss = prob default» Ios given default 
+Upfront CDS payment (by protection buyer) 
+PV (protection le) — PVipremium leg) 
+= (CDS yyead — CDS coupoa) x dunaion « NI 
+in CDS value ~ protection buyer prof 
+AA in spread » duration x notional principal 
+
+
+DERIVATIVES 
+
+
+FORWARD COMMITMENTS 
+‘Forward contrac price (cost-of-carry model]: 
+Fras,x(l+8)' — Sel. 
+Price of equity forward with discrete dividend 
+lon an qi securi) = (S, - PVD)«(14R)* 
+alae of forward on dividend-paying stock- 
+V (long position) 
+
+
+TRO [eie] 
+
+
+[ 
+
+
+‘Forward on equity index w/ continuous dividend: 
+P= 5, x etn (S x et eet 
+wher conceal compounded divdend yel 
+Forward price on a coupon-paying bond: 
+Fe- (S INC) = (1 ~Ry) 
+
+-$ (+R)! - FC 
+‘Value of a forward on 2 coupoo-paying bond: 
+Vesp B PIU - (rr 
+Price ofa bond futures contract: 
+
+P= (ll pico ~ Ry)" — Aly ~ FVCI 
+ili price = quoted ipt prio + Al, 
+
+
+QEP = forward price/ conversion factor, 
+> [i pricect +R)" — At, ~ rve] (dg) 
+Forward rate agreement: "Price" of 42.» 5 FRA 
+(is the implied 30-day forward rae in 60 days. 
+Swap fied ate SFR) 
+riim tomes 
+whe Z, = UI=R,) = price ofero-coupon 51 bend 
+Value of interest rate swap to fed payer 
+= EZ «(SER ~SER,,) «T noronal 
+VALUING CONTINGENT CLAIMS 
+Binomial sack tee probabilities: 
+so pba of move = ESP 
+‘t= prolubilty of Wows move  (1.— ty) 
+Putcall parity: S, +P, = G, + PVOO 
+
+
+synthetic cll = pot + wock ~ rides hood 
+symthetc put 7 call — wock + miden bond 
+
+
+Potccll parity when the stock pays dividends: 
+[E 
+‘Dynamic delta hedging: 
+
+
+1 talon = ua 
+pumice 
+
+
+in option value: 
+‘ACs (cll delta x AS) + (Vi gamma « AS) 
+AP (put dela » AS) = (4 gamma » AS) 
+Option value using arbitrage-free pricing: 
+
+Ges e CIE SEL i cists 
+
+
+ras, SIS SPD yg ien 
+Hedge ratio: 
+
+
+c 2 ete 
+Galle h. rs LU ro 
+
+
+IDEO. 
+Se Nid) — « "XNG 
+€ "XNCd) - Se "N(-4) 
+
+
+ALTERNATIVE INVESTMENTS. 
+
+
+COMMODITIES AND DERIVATIVES. 
+Contango: futurs prc» spor prices 
+Bidkwandation: futurs prices < spot prices 
+Term Structure of Commodity Futures 
+1 Hrsarance theory: Contract buyers compensated 
+for providing protection i commodi producen. 
+implies backwandrion i normal 
+2. Hedging pressure hypothesis Like insurance cheory, 
+‘bur include bod ong edger ( — eonango) and 
+short edger ( — hackwardsnon) 
+3. Theory of storage: Spot and futures prices elated 
+vie rage cons and convenience yield. 
+‘Total return on fll collateralized lng future 
+colles reum + pee renum rll rerum, 
+Hof run: oi in kano long dnd 
+ootrac arc cheaper than expiring contracts 
+(ricevi — (riz otnew 
+sel. Mfrs commacr / — \futures contact 
+fium 7 prc ol expiring futurs contract 
+REAL ESTATE INVESTMENTS 
+NCREIF Property Index (NPI etum. 
+NOI — capital exp + (end mk val — bag mk val) 
+NAV approach to REIT share valuation: 
+‘eximated cuh NOI 
+
+
+d 
+= ctimated value of operating eal etate 
+7 eash 6 accounts receivable 
+
+= sdb aa or ibl 
+
+
+= nev amet value 
+
+
+= NAVishare 
+
+
+Price to FFO approach to REIT share valuation: 
+funds om operations (FFO) 
+
+
+T FFO/share 
+= NAViahate 
+
+Price to-AFRO. 10 REIT share valuation: 
+funds from operations (FFO) 
+— on-cash rens 
+
+
+= AFFO iare 
+
+
+T NAVHate 
+Discounted cash flow REIT share valuation: 
+valuc of a REIT share 
+
+TN dividends for yea eh 
+
+~ PV. terminal viue a the 
+HEDGE FUND STRATEGIES 
+‘Lang!shor equity Stock picking: sch alpha the 
+a long only approach, with lower sandand deviation. 
+Dedicated hora GPs 12080 shor al mes 
+Short biased strates: SDV-GDH net cho, v long. 
+Equity market-neuteal (EMND: Profis from hort 
+tem stock mispricing (leverage). Beta rk i ow. 
+Merger atbtrage Berson à corporate takeover 
+succeeding, High Sharpe ratio, with liti rid. 
+Distressed sccuities Serks misprced scutes. Long 
+biased, high liquidi. low leverage, and high tur, 
+aac income arbitrage: Eg. pied cuve and ay 
+trades Seeks out mispiced bond Uses high leverage. 
+
+
+of yearn) 
+
+
+Convertible arbitrage: Exeracts“underprcsd” 
+lend volar: Eg 300% long, 200% shor. 
+Opportunistic hedge fund strategies Tend to be 
+highly liquid and use high leverage. 
+
+Global macro: Exploits ends in global makers 
+Managed fares; Contracts actively managed 
+
+for diversification, Right skew in marker turmoil 
+Specialis strategies: Generate uncorrelated returns 
+i matkr niches. Requires specialize knowledge 
+Vola traders Exploit Asin vol erm wrocrum- 
+Life settlements: y policies w low sender 
+sallow premiums, intu likely o die von. 
+Mulimaniger hedge Fund wrateges Us wr 
+iverson vo produc low wlan, steady 
+
+
+Fandscofunds: Can lack eransparenc, have slow 
+acc execution, and expove investor ro nexting rl 
+
+
+MEO Tl 
+
+
+Conditional linear factor modele Four fase mode 
+Siti cue ii A d ani 
+D 
+
+
+Inypact of a portfolio allocation ro hedge funda: 
+| st des, Shape and Sorting nd | mas drawdown 
+
+
+PORTFOLIO MANAGEMENT 
+
+
+EXCHANGE-TRADED FUNDS 
+Creation/redemption of ETFs: Authorized 
+ pattcipans (AN create additional shares by 
+delivering he creation basket o the ET manager 
+Redemption i by tendering ETF shares and. 
+sig redenpóon ud 
+
+ETE spread Poitivey eated cost of eration! 
+redemption, spread on underlying securities rk. 
+premium for carrying ades until coe of wade, 
+and AI' normal profit margin Negatively elated 
+Io probabili of completing an offering trade 
+ETE premium discount) % 
+
+‘= {ETF price ~ NAV per diae / NAV per hare 
+USING MULTIFACTOR MODELS 
+
+
+Arbitrage Pricing Theory 
+ERR) - Ry B,0) + BJ 
+Espectd return riche rae 
+“tor emt) (cor rk premium) 
+Multifcor model reum aribution: 
+factor eum = $0, - I) * 0). 
+dise reum 
+cor return + securi selection reum. 
+Aci rk squared 
+active acne tid + ative speci sk 
+Aa pci tim Sin, = we. 
+MEASURING & MANAGING MARKET RISK. 
+Value at risk (Val) Estimate of minimum loss 
+with given probability vce specified period. 
+aprenda amount of of prio ae. 
+“Wanna SR — (mean ata reum — L6 
+anal anda devition) » por value 
+Conditional VaR (CVaR): The expected low given 
+thatthe os exceed the VaR, 
+
+
++ BA) 
+
+
+Incremental VaR (IVR): The change in VaR fms 
+————— 
+Magical Vat (MVR: Change in VaR fra mal 
+ung ina porfolo postion. Ud as an cima of 
+the pote conan zo ner VaR. 
+‘Variance for W,$% fund A + W,% fund B 
+ea = Whol + Whos + 2W,W,Cor,, 
+Annuslzed wandard deviation 
+= BST » (daily sandand deviation) 
+6 change in value v change in YTM 
+= —duration (AY) V convey (AY 
+‘for Maca duration, replace AY by AY H1) 
+BACKTESTING & SIMULATION 
+Problem in a backen of an investment atra 
++ Survivorship bias Using daa due only inches 
+tetro irse 
++ Looks ahead bia Ung informacion that was 
+vonsvable athe óme of the mveument derision 
++ Data snooping: Mode is choscn by backesting, 
+performance (ie. large var or small pud). 
+Crow aaton: Mode! is int ied wing raining 
+dt then aacwed wing separate testing das. 
+Scenario analysis: Investigates wrt 
+perfomance und ru ander diferent rsen 
+regime (eg high volatility v low wo) 
+Sues teting, Eran performance under the 
+‘wont combinations of event and senaron. 
+inorcal simulation: Obscreanons are randomly 
+chosen fiom the toca datae 
+Monte Carlo simulation Scil disribution i 
+specified and caliared wang histone enum daa 
+: dmn ent 
+
+Giclee Td erii >> dete dica. 
+Sensitivity analyte Ovecomes the chorcominge 
+of radicoral Monte Caro wmlasion by aking 
+invo account fe nd negativ arene 
+
+
+ECONOMICS & INVESTMENT MARKETS 
+
+
+Anver-temporal rate of wbsutunon - m E 
+
+
+NE viti the nue 
+See ee ee 
+Real sie rate of earn 
+
+
+zh ee [e] 
+
+
+Default, inflation inden, sem coupon: 
+Mod price = Py = ORS + cont, 
+Nominal short-term interest rat (0) 
+rei be rte (R) + expec inflation (=) 
+‘Nominal longterm interest rate = R+ = +0 
+‘cher = rok preminm for rflation uertit 
+Tarlo rule = R+ = + 056 e 056 
+her = = cena bent target inflaton nate 
+9° bg ofeenral ban target (nana) tpa 
+Brakceren inflation rare (BED) 
+yikes nde 
+BEL for longer maturiey bonds 
+
+‘= expend inflation (=) + inl cid premiam (0 
+Cre sky bonds quid rerun = R-+ = 40+ 
+ber s = rk preminon (pred) fer edt ak 
+Discount efor equiry = R4= +047 +6 
+
+A cgay ik premium — « 
+
+‘= rib premium for equis = riky debt 
+
+
+Discount rate for commercial real estate 
+=RentOantnsy 
+om eerminal value ris, ¢ > iliguidy premium 
+
+
+Information ratio: IR = TC x IC » VER 
+Expected active etum: E(R,) = IR o, 
+“Full” fundamental ln of active management: 
+BR) = TCKMOVER, 
+‘Sharpe-ratio- maximizing aggrenivenew level 
+
+
+He, 
+
+
+ETHICAL AND PROFESSIONAL 
+STANDARDS 
+
+
+HE 
+ignem. 
+
+D = 
+[NL asm 
+t (8) Far Dealing 
+IML (C) Suitability 
+TIE (D). Performance Presentation. 
+TIE (E). Preservation of Confidentiality 
+M A Duties to Employer 
+
+; 
+
+
+IN () Adis Compenisn nens 
+IVO Renae of Superior 
+Investment Analyis 
+
+
+Recommendations, 
+n 
+
+Ur 
+(8) Cosminicudan sith Clen and 
+
+
+VI (B). Prodoy uf Teamactons 
+
+VEO) Referral Fees 
+
+VIL Responsibilities asa CEA Insitute 
+‘Member or CFA Candidate 
+
+VIL (A) Conduct ss Paricipants in CEA Insite 
+
+
+vid» 16 CFA lnstiute, the CEA 
+Designation, and che CFA Program. 
+
+
+ISBN. G78-1.O788-3656.2 
+
+
+317810784836562 
+C282) Kaplan Inc A Rights Reserved 
+
+
