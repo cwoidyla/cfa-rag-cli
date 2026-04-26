@@ -90,9 +90,18 @@ python main.py --chat
 
 Type `exit` or `quit` to end the session.
 
+### Show source citations
+
+Append `--sources` to any mode to print the source CFA volumes whose chunks contributed to the answer.
+
+```bash
+python main.py --query "What is the Sharpe ratio?" --sources
+python main.py --chat --sources
+```
+
 ### Show source chunks
 
-Append `--chunks` to any mode to print the retrieved passage text alongside the source filenames.
+Append `--chunks` to print the full retrieved passage text alongside source citations (implies `--sources`).
 
 ```bash
 python main.py --query "What is the Sharpe ratio?" --chunks
@@ -112,10 +121,26 @@ python main.py --index --query "What is convexity?"
 | `--index` | (Re)build the FAISS index from `docs/` |
 | `--query TEXT` | Ask a single question and exit |
 | `--chat` | Interactive multi-turn chat session |
-| `--chunks` | Print retrieved chunk text alongside source citations |
+| `--sources` | Print source document citations for each answer |
+| `--chunks` | Print retrieved chunk text alongside source citations (implies `--sources`) |
 | `--docs PATH` | Path to documents folder (default: `./docs`) |
 | `--store PATH` | Path to index storage folder (default: `./storage`) |
 | `--verbose` | Enable DEBUG-level logging |
+
+## Logs
+
+Every session writes a timestamped log file to `logs/`:
+
+```
+logs/
+├── session_20250425_143012.log
+├── session_20250425_151847.log
+└── ...
+```
+
+Each log captures all stdout (answers, source citations, chunk text) and all Python logger messages (INFO/DEBUG/WARNING). In chat mode the user's input lines are also written to the log so the full conversation is preserved.
+
+Log files are created automatically — no setup required. The `logs/` directory is excluded from version control.
 
 ## Project structure
 
@@ -123,6 +148,7 @@ python main.py --index --query "What is convexity?"
 cfa-rag-cli/
 ├── docs/          # Source .txt files (not committed)
 ├── storage/       # Persisted FAISS index 
+├── logs/          # Per-session log files (not committed)
 ├── main.py        # CLI entry point
 ├── requirements.txt
 ├── .env           # OpenAI API key (not committed)

@@ -1,6 +1,8 @@
 import argparse
 import logging
 import os
+import sys
+from datetime import datetime
 
 from dotenv import load_dotenv
 
@@ -16,6 +18,44 @@ log = logging.getLogger(__name__)
 EMBED_DIM = 1536  # text-embedding-3-small
 DOCS_DIR = "./docs"
 STORAGE_DIR = "./storage"
+LOGS_DIR = "./logs"
+
+
+class _Tee:
+    """Write to both the original stream and a log file simultaneously."""
+    def __init__(self, stream, log_file):
+        self._stream = stream
+        self._log = log_file
+
+    def write(self, data):
+        self._stream.write(data)
+        self._log.write(data)
+        self._log.flush()
+
+    def flush(self):
+        self._stream.flush()
+        self._log.flush()
+
+    def __getattr__(self, name):
+        return getattr(self._stream, name)
+
+
+def _setup_session_log(logs_dir: str):
+    os.makedirs(logs_dir, exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    log_path = os.path.join(logs_dir, f"session_{ts}.log")
+    log_file = open(log_path, "w", buffering=1, encoding="utf-8")
+
+    sys.stdout = _Tee(sys.__stdout__, log_file)
+
+    file_handler = logging.FileHandler(log_path, encoding="utf-8")
+    file_handler.setFormatter(
+        logging.Formatter("%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
+    )
+    logging.getLogger().addHandler(file_handler)
+
+    log.info("Session log: %s", log_path)
+    return log_file, log_path
 
 
 def build_and_save_index(docs_dir: str, storage_dir: str):
@@ -121,7 +161,7 @@ def print_sources(response, show_chunks: bool = False):
             print(f"      {node.text.strip()}\n")
 
 
-def run_chat(index=None, storage_dir: str = STORAGE_DIR, show_chunks: bool = False):
+def run_chat(index=None, storage_dir: str = STORAGE_DIR, show_sources: bool = False, show_chunks: bool = False, log_file=None):
     if index is None:
         index = load_index(storage_dir)
     chat_engine = index.as_chat_engine(chat_mode="condense_question", verbose=False)
@@ -135,13 +175,17 @@ def run_chat(index=None, storage_dir: str = STORAGE_DIR, show_chunks: bool = Fal
             break
         if not user_input:
             continue
+        if log_file:
+            log_file.write(f"You: {user_input}\n")
+            log_file.flush()
         if user_input.lower() in ("exit", "quit"):
             print("Goodbye.")
             break
         log.debug("Querying chat engine ...")
         response = chat_engine.chat(user_input)
         print(f"Bot: {response}\n")
-        print_sources(response, show_chunks=show_chunks)
+        if show_sources:
+            print_sources(response, show_chunks=show_chunks)
 
 
 def main():
@@ -153,7 +197,8 @@ def main():
     parser.add_argument("--index",   action="store_true", help="(Re)build the index from docs/")
     parser.add_argument("--query",   type=str,            help="Single question to ask")
     parser.add_argument("--chat",    action="store_true", help="Interactive multi-turn chat")
-    parser.add_argument("--chunks",  action="store_true", help="Print retrieved chunk text alongside sources")
+    parser.add_argument("--sources", action="store_true", help="Print source document citations for each answer")
+    parser.add_argument("--chunks",  action="store_true", help="Print retrieved chunk text alongside sources (implies --sources)")
     parser.add_argument("--verbose", action="store_true", help="Enable DEBUG-level logging")
     args = parser.parse_args()
 
@@ -163,6 +208,8 @@ def main():
     if not args.index and not args.query and not args.chat:
         parser.print_help()
         return
+
+    log_file, _ = _setup_session_log(LOGS_DIR)
 
     if not os.getenv("OPENAI_API_KEY"):
         log.error("OPENAI_API_KEY is not set. Add it to .env or export it.")
@@ -181,13 +228,14 @@ def main():
         log.info("Running query: %s", args.query)
         response = engine.query(args.query)
         print(f"\nAnswer: {response}\n")
-        print_sources(response, show_chunks=args.chunks)
+        if args.sources or args.chunks:
+            print_sources(response, show_chunks=args.chunks)
 
     if args.chat:
         if not os.path.exists(args.store):
             log.error("No index found at %s. Run with --index first.", args.store)
             return
-        run_chat(index=loaded_index, storage_dir=args.store, show_chunks=args.chunks)
+        run_chat(index=loaded_index, storage_dir=args.store, show_sources=args.sources or args.chunks, show_chunks=args.chunks, log_file=log_file)
 
 
 if __name__ == "__main__":
