@@ -27,10 +27,10 @@ The `SummaryIndex` is rebuilt in memory from the persisted `docstore.json` on ea
 ### 1. Clone and create a virtual environment
 
 ```bash
-git clone <repo-url>
-cd rag_cli
+git clone git@github.com:cwoidyla/cfa-rag-cli.git
+cd cfa-rag-cli
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate        
 ```
 
 ### 2. Install dependencies
@@ -52,7 +52,7 @@ OPENAI_API_KEY=sk-...
 Place `.txt` files in the `docs/` folder. The tool reads all `.txt` files in that directory.
 
 ```
-rag_cli/
+cfa-rag-cli/
 └── docs/
     ├── CFA LV1 2025 - Volume 01 - Quantitative Methods.txt
     ├── CFA LV2 2025 - Volume 01 - ...
@@ -120,9 +120,9 @@ python main.py --index --query "What is convexity?"
 ## Project structure
 
 ```
-rag_cli/
+cfa-rag-cli/
 ├── docs/          # Source .txt files (not committed)
-├── storage/       # Persisted FAISS index (not committed)
+├── storage/       # Persisted FAISS index 
 ├── main.py        # CLI entry point
 ├── requirements.txt
 ├── .env           # OpenAI API key (not committed)
@@ -131,11 +131,10 @@ rag_cli/
 
 ## .gitignore
 
-Make sure `storage/` and `.env` are excluded:
+Make sure `docs/` and `.env` are excluded:
 
 ```
 .env
-storage/
 docs/
 .venv/
 __pycache__/
