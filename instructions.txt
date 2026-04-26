@@ -98,7 +98,7 @@ This returns a list of Document objects, one per file by default.
 STEP 4 — Chunk the documents
 ================================================================
 
-Each 82-file corpus can be very large. Chunking splits the text into
+Each file can be very large. Chunking splits the text into
 smaller overlapping pieces so embeddings stay precise and retrieval
 returns the right passage rather than an entire volume.
 
@@ -133,7 +133,7 @@ stored in a FAISS flat L2 index for fast similarity search.
         show_progress=True,
     )
 
-Note: embedding 82 large CFA volumes will take a few minutes and consume
+Note: embedding 46 large CFA volumes will take a few minutes and consume
 OpenAI API credits. Run this once, then rely on the persisted index (Step 6).
 
 
@@ -283,7 +283,7 @@ section of the Basic RAG notebook.
 
     def run_chat(storage_dir):
         index = load_index(storage_dir)
-        chat_engine = index.as_chat_engine(chat_mode="simple", verbose=False)
+        chat_engine = index.as_chat_engine(chat_mode="condense_question", verbose=False)
 
         print("CFA RAG Chat — type 'exit' to quit\n")
         while True:
