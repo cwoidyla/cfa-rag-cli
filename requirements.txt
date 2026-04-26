@@ -1,0 +1,6 @@
+llama-index
+llama-index-vector-stores-faiss
+llama-index-readers-file
+faiss-cpu
+openai
+python-dotenv
