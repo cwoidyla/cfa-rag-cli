@@ -6,6 +6,7 @@ import os
 import re
 import sys
 from datetime import datetime
+from typing import Any
 
 from dotenv import load_dotenv
 
@@ -75,6 +76,68 @@ def _file_sha256(path: str) -> str:
     return h.hexdigest()
 
 
+def _embed_texts(texts: list, model: str = "text-embedding-3-small") -> list:
+    import openai
+    client = openai.OpenAI()
+    response = client.embeddings.create(model=model, input=texts)
+    return [item.embedding for item in sorted(response.data, key=lambda x: x.index)]
+
+
+def _build_book_embeddings(documents: list, storage_dir: str, existing: dict = None) -> dict:
+    """Embed first-2000-char descriptor for each unique source file; merge with existing."""
+    book_texts: dict = {}
+    for doc in documents:
+        fname = doc.metadata.get("file_name", "unknown")
+        if fname not in book_texts:
+            book_texts[fname] = doc.text[:2000]
+
+    if existing:
+        book_texts = {f: t for f, t in book_texts.items() if f not in existing}
+
+    if book_texts:
+        log.info("Embedding book descriptors for %d file(s) ...", len(book_texts))
+        fnames = list(book_texts.keys())
+        vecs = _embed_texts([book_texts[f] for f in fnames])
+        new_entries = dict(zip(fnames, vecs))
+    else:
+        new_entries = {}
+
+    result = {**(existing or {}), **new_entries}
+    os.makedirs(storage_dir, exist_ok=True)
+    out_path = os.path.join(storage_dir, "book_embeddings.json")
+    with open(out_path, "w") as fh:
+        json.dump(result, fh)
+    log.info("Book embeddings saved: %d total entries → %s", len(result), out_path)
+    return result
+
+
+def select_relevant_books(query: str, storage_dir: str, top_k: int = 3) -> list:
+    """Return the top-k most relevant book filenames by cosine similarity to query."""
+    import numpy as np
+
+    emb_path = os.path.join(storage_dir, "book_embeddings.json")
+    if not os.path.exists(emb_path):
+        log.warning("book_embeddings.json not found — cannot scope by book.")
+        return []
+
+    with open(emb_path) as fh:
+        book_embeddings = json.load(fh)
+
+    if not book_embeddings:
+        return []
+
+    q = np.array(_embed_texts([query])[0])
+    scores = {}
+    for fname, vec in book_embeddings.items():
+        b = np.array(vec)
+        scores[fname] = float(np.dot(q, b) / (np.linalg.norm(q) * np.linalg.norm(b) + 1e-9))
+
+    top_k = min(top_k, len(scores))
+    selected = sorted(scores, key=scores.__getitem__, reverse=True)[:top_k]
+    log.info("Top-%d books selected: %s", top_k, selected)
+    return selected
+
+
 def build_and_save_index(docs_dir: str, storage_dir: str):
     import faiss
     from llama_index.core import Settings, SimpleDirectoryReader, VectorStoreIndex, StorageContext
@@ -100,7 +163,18 @@ def build_and_save_index(docs_dir: str, storage_dir: str):
     removed_files = [f for f in old_manifest if f not in current]
 
     if old_manifest and not new_files and not changed_files and not removed_files:
-        log.info("Index is already up to date — nothing to do.")
+        book_emb_path = os.path.join(storage_dir, "book_embeddings.json")
+        if not os.path.exists(book_emb_path):
+            log.info("Index up to date but book_embeddings.json missing — generating now ...")
+            docs = SimpleDirectoryReader(
+                input_dir=docs_dir,
+                required_exts=[".txt"],
+                raise_on_error=True,
+            ).load_data()
+            docs = [doc.model_copy(update={"text": _normalize_ocr(doc.text)}) for doc in docs]
+            _build_book_embeddings(docs, storage_dir)
+        else:
+            log.info("Index is already up to date — nothing to do.")
         return load_index(storage_dir)
 
     # Incremental only when the index exists, no files were changed or removed
@@ -126,6 +200,14 @@ def build_and_save_index(docs_dir: str, storage_dir: str):
 
     log.info("Loaded %d document sections.", len(documents))
     documents = [doc.model_copy(update={"text": _normalize_ocr(doc.text)}) for doc in documents]
+
+    # Build / update book-level embeddings for hierarchical summarization
+    book_emb_path = os.path.join(storage_dir, "book_embeddings.json")
+    existing_book_embs: dict = {}
+    if incremental and os.path.exists(book_emb_path):
+        with open(book_emb_path) as fh:
+            existing_book_embs = json.load(fh)
+    _build_book_embeddings(documents, storage_dir, existing=existing_book_embs)
 
     parser = SentenceSplitter(chunk_size=Settings.chunk_size, chunk_overlap=Settings.chunk_overlap)
     nodes = parser.get_nodes_from_documents(documents, show_progress=True)
@@ -179,8 +261,39 @@ def load_index(storage_dir: str):
     return index
 
 
-def get_query_engine(index=None, storage_dir: str = STORAGE_DIR):
-    from llama_index.core import SummaryIndex
+class BookScopedSummaryEngine:
+    """Selects top-k relevant books by embedding similarity, then summarizes only their nodes."""
+
+    def __init__(self, index: Any, storage_dir: str, top_k: int = 3):
+        self._index = index
+        self._storage_dir = storage_dir
+        self._top_k = top_k
+
+    def query(self, query_str_or_bundle):
+        from llama_index.core import SummaryIndex
+        from llama_index.core.schema import QueryBundle
+
+        query_str = query_str_or_bundle.query_str if isinstance(query_str_or_bundle, QueryBundle) else query_str_or_bundle
+        selected = select_relevant_books(query_str, self._storage_dir, self._top_k)
+        all_nodes = list(self._index.storage_context.docstore.docs.values())
+
+        if selected:
+            selected_set = set(selected)
+            filtered = [n for n in all_nodes if n.metadata.get("file_name") in selected_set]
+            log.info(
+                "Summarizing %d nodes from %d selected book(s) (full corpus: %d nodes).",
+                len(filtered), len(selected), len(all_nodes),
+            )
+        else:
+            filtered = all_nodes
+            log.info("No book embeddings found; falling back to full corpus (%d nodes).", len(all_nodes))
+
+        summary_index = SummaryIndex(filtered)
+        engine = summary_index.as_query_engine(response_mode="tree_summarize", use_async=False)
+        return engine.query(query_str)
+
+
+def get_query_engine(index=None, storage_dir: str = STORAGE_DIR, top_k: int = 3):
     from llama_index.core.query_engine import RouterQueryEngine
     from llama_index.core.selectors import PydanticSingleSelector
     from llama_index.core.tools import QueryEngineTool
@@ -188,19 +301,14 @@ def get_query_engine(index=None, storage_dir: str = STORAGE_DIR):
     if index is None:
         index = load_index(storage_dir)
 
-    # Rebuild SummaryIndex from persisted docstore nodes — no API calls, instant
-    nodes = list(index.storage_context.docstore.docs.values())
-    log.info("Building summary index from %d nodes ...", len(nodes))
-    summary_index = SummaryIndex(nodes)
+    n_total = len(index.storage_context.docstore.docs)
 
     summary_tool = QueryEngineTool.from_defaults(
-        query_engine=summary_index.as_query_engine(
-            response_mode="tree_summarize",
-            use_async=False,
-        ),
+        query_engine=BookScopedSummaryEngine(index=index, storage_dir=storage_dir, top_k=top_k),
         description=(
-            "Useful for summarization questions about the CFA material, "
-            "e.g. 'summarize key portfolio management concepts'"
+            "Useful for summarization questions about the CFA material. "
+            "Automatically scopes to the most relevant books before summarizing, "
+            "e.g. 'summarize key portfolio management concepts'."
         ),
     )
     vector_tool = QueryEngineTool.from_defaults(
@@ -215,12 +323,7 @@ def get_query_engine(index=None, storage_dir: str = STORAGE_DIR):
         selector=PydanticSingleSelector.from_defaults(),
         query_engine_tools=[summary_tool, vector_tool],
     )
-    log.info("Router query engine ready (summary + vector).")
-    log.warning(
-        "Summarization questions route to SummaryIndex and process all %d chunks "
-        "through gpt-4o — this can take several minutes and consume significant API credits.",
-        len(nodes),
-    )
+    log.info("Router query engine ready (book-scoped summary + vector, top_k=%d, corpus=%d nodes).", top_k, n_total)
     return query_engine
 
 
@@ -350,8 +453,9 @@ def main():
     parser.add_argument("--chat",    action="store_true", help="Interactive multi-turn chat")
     parser.add_argument("--analyze", type=str,            help="Stock/company inputs for a structured AnalystZero investment analysis")
     parser.add_argument("--sources", action="store_true", help="Print source document citations for each answer")
-    parser.add_argument("--chunks",  action="store_true", help="Print retrieved chunk text alongside sources (implies --sources)")
-    parser.add_argument("--verbose", action="store_true", help="Enable DEBUG-level logging")
+    parser.add_argument("--chunks",    action="store_true", help="Print retrieved chunk text alongside sources (implies --sources)")
+    parser.add_argument("--top-books", type=int, default=3, metavar="N", help="Number of books to scope summarization to (default: 3)")
+    parser.add_argument("--verbose",   action="store_true", help="Enable DEBUG-level logging")
     args = parser.parse_args()
 
     if args.verbose:
@@ -376,7 +480,7 @@ def main():
         if not os.path.exists(args.store):
             log.error("No index found at %s. Run with --index first.", args.store)
             return
-        engine = get_query_engine(index=loaded_index, storage_dir=args.store)
+        engine = get_query_engine(index=loaded_index, storage_dir=args.store, top_k=args.top_books)
         log.info("Running query: %s", args.query)
         response = engine.query(args.query)
         print(f"\nAnswer: {response}\n")

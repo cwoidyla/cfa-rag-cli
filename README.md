@@ -11,12 +11,10 @@ A command-line tool for asking natural-language questions against a corpus of CF
 5. **Citations** — every response lists the source CFA volumes whose chunks contributed to the answer, with an optional flag to print the raw chunk text.
 
 **Query routing** — `--query` uses a `RouterQueryEngine` backed by `gpt-4o` that automatically selects between two engines per question:
-- **SummaryIndex** (`tree_summarize`) for broad questions: *"summarize key fixed income concepts"*, *"what are the main themes in portfolio management?"*
+- **BookScopedSummaryEngine** (`tree_summarize`) for broad questions: *"summarize key fixed income concepts"*, *"what are the main themes in portfolio management?"*
 - **VectorStoreIndex** (top-10 similarity) for specific facts: *"what is the Macaulay duration formula?"*, *"explain the difference between LIFO and FIFO"*
 
-The `SummaryIndex` is rebuilt in memory from the persisted `docstore.json` on each run — no re-embedding needed.
-
-> **Cost warning:** summarization queries route to `SummaryIndex` and pass all ~19,000 nodes through `gpt-4o` via `tree_summarize`. This can take several minutes and consume significant API credits. Use targeted questions rather than asking for a full corpus summary.
+**Hierarchical summarization** — instead of passing all ~9,000 nodes through `gpt-4o`, summarization queries first select the most relevant books via cosine similarity against per-book embeddings stored in `storage/book_embeddings.json`, then run `tree_summarize` on only those books' nodes (default: top 3). This reduces the node count by ~30–50x and cuts summarization time and cost proportionally. Use `--top-books N` to widen or narrow the scope.
 
 **Chat mode** uses `condense_question` — follow-up questions are first condensed with prior conversation history into a single standalone query before hitting the index, so context carries across turns without inflating the retrieval prompt.
 
@@ -63,7 +61,7 @@ cfa-rag-cli/
 
 ### 5. Build the index
 
-Embeds all documents and saves a FAISS index to `storage/`. Only needed once, or when documents change.
+Embeds all documents and saves a FAISS index to `storage/`. Also generates `storage/book_embeddings.json` — one embedding per source file used to scope summarization queries. Only needed once, or when documents change.
 
 ```bash
 python main.py --index
@@ -137,6 +135,7 @@ python main.py --index --query "What is convexity?"
 | `--chat` | Interactive multi-turn chat session |
 | `--sources` | Print source document citations for each answer |
 | `--chunks` | Print retrieved chunk text alongside source citations (implies `--sources`) |
+| `--top-books N` | Number of books to scope summarization to (default: `3`) |
 | `--docs PATH` | Path to documents folder (default: `./docs`) |
 | `--store PATH` | Path to index storage folder (default: `./storage`) |
 | `--verbose` | Enable DEBUG-level logging |
@@ -161,7 +160,7 @@ Log files are created automatically — no setup required. The `logs/` directory
 ```
 cfa-rag-cli/
 ├── docs/          # Source .txt files (not committed)
-├── storage/       # Persisted FAISS index 
+├── storage/       # Persisted FAISS index + book_embeddings.json
 ├── logs/          # Per-session log files (not committed)
 ├── main.py        # CLI entry point
 ├── requirements.txt

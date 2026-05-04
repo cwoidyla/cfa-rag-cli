@@ -167,32 +167,56 @@ STEP 7 — Add a router for summarization vs. fact retrieval
 ================================================================
 
 Following the "RAG with Router" notebook pattern, use two query engines:
-  - SummaryIndex     → for broad questions ("summarize portfolio management
-                        concepts", "what are the key themes in fixed income?")
-  - VectorStoreIndex → for specific fact retrieval ("what is the formula
-                        for Macaulay duration?")
+  - BookScopedSummaryEngine → for broad questions ("summarize portfolio
+                               management concepts", "what are the key themes
+                               in fixed income?")
+  - VectorStoreIndex        → for specific fact retrieval ("what is the
+                               formula for Macaulay duration?")
 
 PydanticSingleSelector uses gpt-4o to route each query to the right engine.
 
-SummaryIndex does NOT require re-embedding. The --index step already saves
-all nodes in docstore.json via storage_context.persist(). On each load,
-SummaryIndex is rebuilt from the persisted docstore nodes in memory — no
-API calls, no re-indexing required.
+BookScopedSummaryEngine uses a two-level hierarchy to avoid the cost of
+passing all nodes through gpt-4o:
 
-    from llama_index.core import SummaryIndex, load_index_from_storage
+  Step 1 — Book selection: embed the query with text-embedding-3-small and
+  compute cosine similarity against per-book embeddings stored in
+  storage/book_embeddings.json (generated during --index). Return the top-k
+  most relevant filenames (default k=3). One embeddings API call, no LLM.
+
+  Step 2 — Scoped summarization: filter docstore.docs to nodes whose
+  metadata["file_name"] is in the selected set, build a SummaryIndex from
+  only those nodes, and run tree_summarize. This reduces the node count by
+  ~30-50x compared to full-corpus summarization.
+
+The SummaryIndex is built in memory at query time — do not persist it.
+
     from llama_index.core.query_engine import RouterQueryEngine
     from llama_index.core.selectors import PydanticSingleSelector
     from llama_index.core.tools import QueryEngineTool
 
-    # Rebuild SummaryIndex from persisted docstore nodes
-    nodes = list(index.storage_context.docstore.docs.values())
-    summary_index = SummaryIndex(nodes)
+    class BookScopedSummaryEngine:
+        def __init__(self, index, storage_dir, top_k=3):
+            self._index = index
+            self._storage_dir = storage_dir
+            self._top_k = top_k
+
+        def query(self, query_str_or_bundle):
+            from llama_index.core import SummaryIndex
+            from llama_index.core.schema import QueryBundle
+            query_str = query_str_or_bundle.query_str \
+                if isinstance(query_str_or_bundle, QueryBundle) else query_str_or_bundle
+            selected = select_relevant_books(query_str, self._storage_dir, self._top_k)
+            all_nodes = list(self._index.storage_context.docstore.docs.values())
+            filtered = [n for n in all_nodes
+                        if n.metadata.get("file_name") in set(selected)] if selected else all_nodes
+            summary_index = SummaryIndex(filtered)
+            engine = summary_index.as_query_engine(response_mode="tree_summarize", use_async=False)
+            return engine.query(query_str)
 
     summary_tool = QueryEngineTool.from_defaults(
-        query_engine=summary_index.as_query_engine(
-            response_mode="tree_summarize", use_async=False
-        ),
-        description="Useful for summarization questions about the CFA material",
+        query_engine=BookScopedSummaryEngine(index=index, storage_dir=storage_dir, top_k=3),
+        description="Useful for summarization questions about the CFA material. "
+                    "Automatically scopes to the most relevant books before summarizing.",
     )
     vector_tool = QueryEngineTool.from_defaults(
         query_engine=index.as_query_engine(similarity_top_k=10),
@@ -208,11 +232,13 @@ Note: use_async=False is required in a CLI (non-async) context. The Jupyter
 notebooks use use_async=True, which works because the notebook event loop
 handles it; that setting will error in a plain Python script.
 
-WARNING: Summarization routes to SummaryIndex, which passes ALL nodes
-(~19,000+ for the CFA corpus) through gpt-4o via tree_summarize. This can
-take several minutes and consume significant API credits. Use targeted
-summary questions ("summarize fixed income concepts") rather than
-corpus-wide summaries to limit cost.
+Note: RouterQueryEngine passes a QueryBundle object (not a plain string) to
+the selected engine's .query() method. Always unwrap it:
+    query_str = q.query_str if isinstance(q, QueryBundle) else q
+
+The book_embeddings.json is generated during --index. If only the FAISS index
+exists (built before this feature was added), re-run --index to generate it —
+the FAISS index will not be rebuilt if files are unchanged.
 
 
 ================================================================
@@ -221,11 +247,13 @@ STEP 8 — Build the CLI interface
 
 Wire everything into a simple argparse CLI with three modes:
 
-  --index   : (re)build the index from docs/
-  --query   : ask a single question and exit
-  --chat    : enter an interactive multi-turn session
-  --sources : print source document citations (opt-in)
-  --chunks  : print retrieved chunk text alongside citations (implies --sources)
+  --index      : (re)build the index from docs/
+  --query      : ask a single question and exit
+  --chat       : enter an interactive multi-turn session
+  --analyze    : structured CFA-grounded investment analysis (AnalystZero)
+  --sources    : print source document citations (opt-in)
+  --chunks     : print retrieved chunk text alongside citations (implies --sources)
+  --top-books N: number of books to scope summarization to (default: 3)
 
     import argparse
     import os
@@ -399,8 +427,12 @@ STEP 12 — Final project structure
     /Users/conrad/stanford/cfa-rag-cli/
     ├── docs/               ← 46 .txt files (CFA official + Schweser + supplementary)
     ├── storage/            ← auto-created; holds the persisted FAISS index
+    │   ├── docstore.json        ← all chunk nodes
+    │   ├── default__vector_store.json + *.faiss  ← FAISS index
+    │   ├── file_manifest.json   ← SHA-256 hashes for incremental updates
+    │   └── book_embeddings.json ← one embedding per source file (book selection)
     ├── logs/               ← auto-created; per-session .log files
-    ├── main.py             ← CLI entry point (Steps 3-10 assembled here)
+    ├── main.py             ← CLI entry point (Steps 3-11 assembled here)
     ├── requirements.txt
     └── .env                ← OPENAI_API_KEY (add to .gitignore)
 
@@ -411,6 +443,7 @@ requirements.txt:
     faiss-cpu
     openai
     python-dotenv
+    numpy
 
 
 ================================================================
