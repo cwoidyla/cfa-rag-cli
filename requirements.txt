@@ -4,3 +4,4 @@ llama-index-readers-file
 faiss-cpu
 openai
 python-dotenv
+numpy
